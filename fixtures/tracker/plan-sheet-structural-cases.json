@@ -1,0 +1,3734 @@
+{
+  "schema_version": "1.0.0",
+  "stage_id": "tracker-structural",
+  "fixture_pack_id": "metricloom-tracker-structural-cases",
+  "created_on": "2026-11-12",
+  "epistemic_disclaimer": "Sanitized offline structural fixture pack representing real-world SEO plan and tracker sheet layouts with synthetic task titles, assignees, and placeholder URLs.",
+  "provenance": {
+    "source_kind": "SANITIZED_STRUCTURAL_FIXTURE",
+    "retained_sheets": [
+      "П",
+      "план",
+      "план (раб)"
+    ],
+    "sanitization_policy": {
+      "raw_xlsx_committed": false,
+      "task_titles": "Replaced with deterministic Task-SYN-RRR / Subheading-SYN-RRR / Orphan-PreBanner-Task-SYN-002",
+      "executors": "Replaced 1-to-1 across 6 distinct values with Executor-SYN-01..Executor-SYN-06",
+      "deliverable_urls": "Replaced with https://docs.google.com/document/d/SYNTHETIC_DOC_RRR/edit or Deliverable-Note-SYN-ERRR",
+      "domains_and_emails": "Only synthetic .test domains (example-client.test, tracker-client-a.test, tracker-client-b.test); zero emails"
+    }
+  },
+  "column_schema_p": {
+    "source_sheet": "П",
+    "source_range": "A1:J1",
+    "row_number": 1,
+    "columns": {
+      "A": {
+        "header": "Задача",
+        "cell_type": "s",
+        "role": "task_title_or_section_banner"
+      },
+      "B": {
+        "header": "Дата начала",
+        "cell_type": "s",
+        "role": "task_start_date"
+      },
+      "C": {
+        "header": "Дата окончания",
+        "cell_type": "s",
+        "role": "task_end_date"
+      },
+      "D": {
+        "header": "Статус по задаче",
+        "cell_type": "s",
+        "role": "task_execution_status"
+      },
+      "E": {
+        "header": "Ссылка на документ",
+        "cell_type": "s",
+        "role": "deliverable_url_or_note"
+      },
+      "F": {
+        "header": "Исполнитель",
+        "cell_type": "s",
+        "role": "executor_alias"
+      },
+      "G": {
+        "header": "Статус файла",
+        "cell_type": "s",
+        "role": "deliverable_approval_or_implementation_status"
+      },
+      "H": {
+        "header": "Дата согласования файла",
+        "cell_type": "s",
+        "role": "file_approval_date"
+      },
+      "I": {
+        "header": "Реализация (задачи связанные с Implementation-Target-SYN)",
+        "cell_type": "s",
+        "role": "implementation_notes_or_status"
+      },
+      "J": {
+        "header": "Дата реализации",
+        "cell_type": "s",
+        "role": "implementation_date"
+      }
+    }
+  },
+  "verified_sheet_counts": {
+    "П": {
+      "source_sheet": "П",
+      "populated_range": "A1:J357",
+      "xml_dimension": "A1:J1293",
+      "last_populated_row": 357,
+      "last_populated_col": 10,
+      "populated_cells": 1471,
+      "formula_cells": 0,
+      "row_breakdown_1_to_357": {
+        "total_rows_in_populated_range": 357,
+        "header_rows": 1,
+        "section_banner_rows": 22,
+        "completely_empty_rows": 5,
+        "empty_row_numbers": [
+          323,
+          342,
+          352,
+          353,
+          354
+        ],
+        "non_banner_non_empty_rows": 329,
+        "orphan_pre_banner_rows": 1,
+        "in_block_non_banner_non_empty_rows": 328,
+        "rows_with_task_status_col_d": 262,
+        "rows_without_task_status_col_d": 67,
+        "rows_with_file_status_col_g": 82
+      }
+    },
+    "план": {
+      "source_sheet": "план",
+      "populated_range": "A1:L31",
+      "xml_dimension": "A1:L49",
+      "last_populated_row": 31,
+      "last_populated_col": 12,
+      "populated_cells": 128,
+      "formula_cells": 37
+    },
+    "план (раб)": {
+      "source_sheet": "план (раб)",
+      "populated_range": "A1:L47",
+      "xml_dimension": "A1:L53",
+      "last_populated_row": 47,
+      "last_populated_col": 12,
+      "populated_cells": 214,
+      "formula_cells": 57
+    }
+  },
+  "structural_cases": [
+    {
+      "case_id": "PSC-A",
+      "category_code": "a",
+      "category_key": "a_regular_named_month_headings_and_banner_catalog",
+      "title": "Regular named-month headings (П!A116, П!A17) and all 22 section banners (0/22 matching dated Oct-9 headerRegex)",
+      "source_ranges": [
+        "П!A17:J17",
+        "П!A116:J116",
+        "П!A3:J343"
+      ]
+    },
+    {
+      "case_id": "PSC-B",
+      "category_code": "b",
+      "category_key": "b_additional_and_monthly_subblocks",
+      "title": "Four-block monthly splits across Month 10 (П!A3, A17, A41, A44) and Month 9 (П!A58, A72, A97, A101)",
+      "source_ranges": [
+        "П!A3:J57",
+        "П!A58:J115"
+      ]
+    },
+    {
+      "case_id": "PSC-C",
+      "category_code": "c",
+      "category_key": "c_unnumbered_substreams_yearless_and_dated_tracker_shape",
+      "title": "Unnumbered trailing Local sub-blocks (П!A186, A226, A264, A292), yearless Month 1 (П!A343), and dated_diagnostic_derived 'Трекер' '1 месяц'",
+      "source_ranges": [
+        "П!A186:J188",
+        "П!A226:J229",
+        "П!A264:J268",
+        "П!A292:J297",
+        "П!A343:J357",
+        "Трекер!A1:K14"
+      ]
+    },
+    {
+      "case_id": "PSC-D",
+      "category_code": "d",
+      "category_key": "d_carryovers_undated_completed_non_dates_and_orphan_row",
+      "title": "58 'Переносится' carryovers (54 without B:C, 4 with B only incl. integer B67), undated completed rows, non-date anomalies, and orphan П!A2:J2",
+      "source_ranges": [
+        "П!A2:J2",
+        "П!A8:J8",
+        "П!A61:J62",
+        "П!A65:J67",
+        "П!A123:J126",
+        "П!A163:J164",
+        "П!A195:J195",
+        "П!A242:J242",
+        "П!A296:J296",
+        "П!A310:J311"
+      ]
+    },
+    {
+      "case_id": "PSC-E",
+      "category_code": "e",
+      "category_key": "e_cross_month_task_dates",
+      "title": "Cross-month task dates inside Month 10 (П!A4:J4 with 2026-10-30 inside ноябрь 2026) and Month 8 full block П!A116:J144",
+      "source_ranges": [
+        "П!A3:J6",
+        "П!A116:J144"
+      ]
+    },
+    {
+      "case_id": "PSC-F",
+      "category_code": "f",
+      "category_key": "f_sibling_capacity_budget_tabs",
+      "title": "Sibling capacity-budget tabs 'план' (A1:L10 incl. 'Март - доп. план' at H2) and 'план (раб)' (A1:L10) incompatible with 'П' A:J",
+      "source_ranges": [
+        "план!A1:L10",
+        "план (раб)!A1:L10"
+      ]
+    },
+    {
+      "case_id": "PSC-G",
+      "category_code": "g",
+      "category_key": "g_observed_status_pairs_inventory",
+      "title": "Observed (D: Статус по задаче, G: Статус файла) status pairs across 329 non-banner rows (0 literal 'Ожидаем от клиента' in D)",
+      "source_ranges": [
+        "П!A2:J357"
+      ]
+    }
+  ],
+  "categories": {
+    "a_regular_named_month_headings_and_banner_catalog": {
+      "category_code": "a",
+      "description": "Regular named-month headings in 'П' (П!A116 and П!A17) plus complete sanitized catalog of all 22 bold RGB-filled section banners showing 0/22 matches against the dated 2026-10-09 diagnostic headerRegex.",
+      "dated_2026_10_09_diagnostic_header_regex": {
+        "source_anchor": "src/tracker/tracker-recognition.js",
+        "pattern": "план\\s+работ\\s+на\\s+(\\d+)\\s*[-–—]?\\s*(?:й|ый)?\\s+месяц\\s*\\((\\d{2}\\.\\d{2}\\.\\d{4})\\s*[-–—]\\s*(\\d{2}\\.\\d{2}\\.\\d{4})\\)",
+        "flags": "i",
+        "epistemic_status": "dated_2026_10_09_diagnostic_claim_not_verified_live_n8n_code",
+        "total_banners_tested": 22,
+        "dated_2026_10_09_diagnostic_regex_match_count": 0
+      },
+      "featured_regular_headings": [
+        {
+          "source_sheet": "П",
+          "source_range": "A116:J116",
+          "row_number": 116,
+          "cell_types": {
+            "A": "s"
+          },
+          "cells": {
+            "A": "План работ на 8 месяц (сентябрь 2026)",
+            "B": null,
+            "C": null,
+            "D": null,
+            "E": null,
+            "F": null,
+            "G": null,
+            "H": null,
+            "I": null,
+            "J": null
+          },
+          "structural_role": "regular_named_month_heading_month_8"
+        },
+        {
+          "source_sheet": "П",
+          "source_range": "A17:J17",
+          "row_number": 17,
+          "cell_types": {
+            "A": "s"
+          },
+          "cells": {
+            "A": "План работ на 10 месяц (ноябрь 2026)",
+            "B": null,
+            "C": null,
+            "D": null,
+            "E": null,
+            "F": null,
+            "G": null,
+            "H": null,
+            "I": null,
+            "J": null
+          },
+          "structural_role": "regular_named_month_heading_month_10"
+        }
+      ],
+      "all_22_section_banners": [
+        {
+          "banner_index": 1,
+          "source_sheet": "П",
+          "source_range": "A3:J3",
+          "block_range": "A3:J16",
+          "row_number": 3,
+          "block_end_row": 16,
+          "in_block_row_count": 13,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "supplemental_named_month_with_year",
+          "sanitized_header_text": "План работ на 10 месяц (ноябрь 2026) (дополнительный)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-10-30",
+          "observed_task_date_max": "2026-11-09",
+          "observed_year_months": [
+            "2026-10",
+            "2026-11"
+          ]
+        },
+        {
+          "banner_index": 2,
+          "source_sheet": "П",
+          "source_range": "A17:J17",
+          "block_range": "A17:J40",
+          "row_number": 17,
+          "block_end_row": 40,
+          "in_block_row_count": 23,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 10 месяц (ноябрь 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-11-02",
+          "observed_task_date_max": "2026-11-17",
+          "observed_year_months": [
+            "2026-11"
+          ]
+        },
+        {
+          "banner_index": 3,
+          "source_sheet": "П",
+          "source_range": "A41:J41",
+          "block_range": "A41:J43",
+          "row_number": 41,
+          "block_end_row": 43,
+          "in_block_row_count": 2,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "colon_numbered_substream_local",
+          "sanitized_header_text": "План SEO работ по Local: 10 месяц",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-11-03",
+          "observed_task_date_max": "2026-11-03",
+          "observed_year_months": [
+            "2026-11"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 4,
+          "source_sheet": "П",
+          "source_range": "A44:J44",
+          "block_range": "A44:J57",
+          "row_number": 44,
+          "block_end_row": 57,
+          "in_block_row_count": 13,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "colon_numbered_substream_serm",
+          "sanitized_header_text": "План работ по SERM: 10 месяц",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-11-03",
+          "observed_task_date_max": "2026-11-27",
+          "observed_year_months": [
+            "2026-11"
+          ],
+          "substream_placeholder_alias": "Substream-SERM"
+        },
+        {
+          "banner_index": 5,
+          "source_sheet": "П",
+          "source_range": "A58:J58",
+          "block_range": "A58:J71",
+          "row_number": 58,
+          "block_end_row": 71,
+          "in_block_row_count": 13,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "supplemental_named_month_with_year",
+          "sanitized_header_text": "План работ на 9 месяц (октябрь 2026) (дополнительный)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-10-12",
+          "observed_task_date_max": "2026-10-30",
+          "observed_year_months": [
+            "2026-10"
+          ]
+        },
+        {
+          "banner_index": 6,
+          "source_sheet": "П",
+          "source_range": "A72:J72",
+          "block_range": "A72:J96",
+          "row_number": 72,
+          "block_end_row": 96,
+          "in_block_row_count": 24,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 9 месяц (октябрь 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-10-01",
+          "observed_task_date_max": "2026-10-30",
+          "observed_year_months": [
+            "2026-10"
+          ]
+        },
+        {
+          "banner_index": 7,
+          "source_sheet": "П",
+          "source_range": "A97:J97",
+          "block_range": "A97:J100",
+          "row_number": 97,
+          "block_end_row": 100,
+          "in_block_row_count": 3,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "colon_numbered_substream_local",
+          "sanitized_header_text": "План SEO работ по Local: 9 месяц",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-10-01",
+          "observed_task_date_max": "2026-10-30",
+          "observed_year_months": [
+            "2026-10"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 8,
+          "source_sheet": "П",
+          "source_range": "A101:J101",
+          "block_range": "A101:J115",
+          "row_number": 101,
+          "block_end_row": 115,
+          "in_block_row_count": 14,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "colon_numbered_substream_serm",
+          "sanitized_header_text": "План работ по SERM: 9 месяц",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-10-01",
+          "observed_task_date_max": "2026-10-30",
+          "observed_year_months": [
+            "2026-10"
+          ],
+          "substream_placeholder_alias": "Substream-SERM"
+        },
+        {
+          "banner_index": 9,
+          "source_sheet": "П",
+          "source_range": "A116:J116",
+          "block_range": "A116:J144",
+          "row_number": 116,
+          "block_end_row": 144,
+          "in_block_row_count": 28,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 8 месяц (сентябрь 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-09-01",
+          "observed_task_date_max": "2026-09-30",
+          "observed_year_months": [
+            "2026-09"
+          ]
+        },
+        {
+          "banner_index": 10,
+          "source_sheet": "П",
+          "source_range": "A145:J145",
+          "block_range": "A145:J147",
+          "row_number": 145,
+          "block_end_row": 147,
+          "in_block_row_count": 2,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "colon_numbered_substream_local",
+          "sanitized_header_text": "План SEO работ по Local: 8 месяц",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-09-01",
+          "observed_task_date_max": "2026-09-30",
+          "observed_year_months": [
+            "2026-09"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 11,
+          "source_sheet": "П",
+          "source_range": "A148:J148",
+          "block_range": "A148:J185",
+          "row_number": 148,
+          "block_end_row": 185,
+          "in_block_row_count": 37,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 7 месяц (август 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-08-03",
+          "observed_task_date_max": "2026-08-31",
+          "observed_year_months": [
+            "2026-08"
+          ]
+        },
+        {
+          "banner_index": 12,
+          "source_sheet": "П",
+          "source_range": "A186:J186",
+          "block_range": "A186:J188",
+          "row_number": 186,
+          "block_end_row": 188,
+          "in_block_row_count": 2,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "unnumbered_trailing_substream_local",
+          "sanitized_header_text": "План SEO работ по Local:",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-08-03",
+          "observed_task_date_max": "2026-08-31",
+          "observed_year_months": [
+            "2026-08"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 13,
+          "source_sheet": "П",
+          "source_range": "A189:J189",
+          "block_range": "A189:J225",
+          "row_number": 189,
+          "block_end_row": 225,
+          "in_block_row_count": 36,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 6 месяц (июль 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-07-01",
+          "observed_task_date_max": "2026-07-31",
+          "observed_year_months": [
+            "2026-07"
+          ]
+        },
+        {
+          "banner_index": 14,
+          "source_sheet": "П",
+          "source_range": "A226:J226",
+          "block_range": "A226:J229",
+          "row_number": 226,
+          "block_end_row": 229,
+          "in_block_row_count": 3,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "unnumbered_trailing_substream_local",
+          "sanitized_header_text": "План SEO работ по Local:",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-07-02",
+          "observed_task_date_max": "2026-07-02",
+          "observed_year_months": [
+            "2026-07"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 15,
+          "source_sheet": "П",
+          "source_range": "A230:J230",
+          "block_range": "A230:J263",
+          "row_number": 230,
+          "block_end_row": 263,
+          "in_block_row_count": 33,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 5 месяц (июнь 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-06-02",
+          "observed_task_date_max": "2026-06-30",
+          "observed_year_months": [
+            "2026-06"
+          ]
+        },
+        {
+          "banner_index": 16,
+          "source_sheet": "П",
+          "source_range": "A264:J264",
+          "block_range": "A264:J268",
+          "row_number": 264,
+          "block_end_row": 268,
+          "in_block_row_count": 4,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF134F5C",
+          "banner_shape_kind": "unnumbered_trailing_substream_local",
+          "sanitized_header_text": "План SEO работ по Local:",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-06-02",
+          "observed_task_date_max": "2026-06-26",
+          "observed_year_months": [
+            "2026-06"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 17,
+          "source_sheet": "П",
+          "source_range": "A269:J269",
+          "block_range": "A269:J291",
+          "row_number": 269,
+          "block_end_row": 291,
+          "in_block_row_count": 22,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FFFF00FF",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 4 месяц (май 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-05-05",
+          "observed_task_date_max": "2026-05-29",
+          "observed_year_months": [
+            "2026-05"
+          ]
+        },
+        {
+          "banner_index": 18,
+          "source_sheet": "П",
+          "source_range": "A292:J292",
+          "block_range": "A292:J297",
+          "row_number": 292,
+          "block_end_row": 297,
+          "in_block_row_count": 5,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF45818E",
+          "banner_shape_kind": "unnumbered_trailing_substream_local",
+          "sanitized_header_text": "План SEO работ по Local:",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-05-13",
+          "observed_task_date_max": "2026-05-25",
+          "observed_year_months": [
+            "2026-05"
+          ],
+          "substream_placeholder_alias": "Substream-Local"
+        },
+        {
+          "banner_index": 19,
+          "source_sheet": "П",
+          "source_range": "A298:J298",
+          "block_range": "A298:J298",
+          "row_number": 298,
+          "block_end_row": 298,
+          "in_block_row_count": 0,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FFFF00FF",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 3 месяц (апрель 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": null,
+          "observed_task_date_max": null,
+          "observed_year_months": []
+        },
+        {
+          "banner_index": 20,
+          "source_sheet": "П",
+          "source_range": "A299:J299",
+          "block_range": "A299:J323",
+          "row_number": 299,
+          "block_end_row": 323,
+          "in_block_row_count": 24,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FF00FFFF",
+          "banner_shape_kind": "colored_bold_subbanner_non_plan_prefix",
+          "sanitized_header_text": "Sub-Banner-SYN-299.",
+          "subbanner_text_sanitized": true,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-04-01",
+          "observed_task_date_max": "2026-04-30",
+          "observed_year_months": [
+            "2026-04"
+          ]
+        },
+        {
+          "banner_index": 21,
+          "source_sheet": "П",
+          "source_range": "A324:J324",
+          "block_range": "A324:J342",
+          "row_number": 324,
+          "block_end_row": 342,
+          "in_block_row_count": 18,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FFFF00FF",
+          "banner_shape_kind": "regular_named_month_with_year",
+          "sanitized_header_text": "План работ на 2 месяц (март 2026)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-03-02",
+          "observed_task_date_max": "2026-03-30",
+          "observed_year_months": [
+            "2026-03"
+          ]
+        },
+        {
+          "banner_index": 22,
+          "source_sheet": "П",
+          "source_range": "A343:J343",
+          "block_range": "A343:J357",
+          "row_number": 343,
+          "block_end_row": 357,
+          "in_block_row_count": 14,
+          "cell_types": {
+            "A": "s"
+          },
+          "bold": true,
+          "fill_rgb": "FFFF00FF",
+          "banner_shape_kind": "yearless_named_month",
+          "sanitized_header_text": "План работ на 1 месяц (февраль)",
+          "subbanner_text_sanitized": false,
+          "dated_2026_10_09_diagnostic_regex_match": false,
+          "observed_task_date_min": "2026-02-16",
+          "observed_task_date_max": "2026-02-27",
+          "observed_year_months": [
+            "2026-02"
+          ]
+        }
+      ]
+    },
+    "b_additional_and_monthly_subblocks": {
+      "category_code": "b",
+      "description": "Months 10 (ноябрь 2026) and 9 (октябрь 2026) each split into 4 separate section banners: (дополнительный), regular monthly plan, colon-numbered Local substream, and colon-numbered SERM substream.",
+      "month_10_november_2026_subblocks": {
+        "enclosing_range": "П!A3:J57",
+        "subblock_count": 4,
+        "banners": [
+          {
+            "source_sheet": "П",
+            "source_range": "A3:J3",
+            "row_number": 3,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ на 10 месяц (ноябрь 2026) (дополнительный)",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_supplemental_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A17:J17",
+            "row_number": 17,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ на 10 месяц (ноябрь 2026)",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_regular_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A41:J41",
+            "row_number": 41,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План SEO работ по Local: 10 месяц",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_colon_numbered_local_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A44:J44",
+            "row_number": 44,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ по SERM: 10 месяц",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_colon_numbered_serm_banner"
+          }
+        ],
+        "sample_in_block_rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A5:J5",
+            "row_number": 5,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-005",
+              "B": "2026-11-04",
+              "C": "2026-11-05",
+              "D": "Требует доработки",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_005/edit",
+              "F": "Executor-SYN-02",
+              "G": "Требует доработки",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_supplemental_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A19:J19",
+            "row_number": 19,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-019",
+              "B": "2026-11-03",
+              "C": "2026-11-12",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_019/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_regular_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A42:J42",
+            "row_number": 42,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-042",
+              "B": "2026-11-03",
+              "C": null,
+              "D": "В работе",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_042/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_local_substream_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A47:J47",
+            "row_number": 47,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-047",
+              "B": "2026-11-03",
+              "C": "2026-11-12",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_047/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_10_serm_substream_task"
+          }
+        ]
+      },
+      "month_9_october_2026_subblocks": {
+        "enclosing_range": "П!A58:J115",
+        "subblock_count": 4,
+        "banners": [
+          {
+            "source_sheet": "П",
+            "source_range": "A58:J58",
+            "row_number": 58,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ на 9 месяц (октябрь 2026) (дополнительный)",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_supplemental_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A72:J72",
+            "row_number": 72,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ на 9 месяц (октябрь 2026)",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_regular_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A97:J97",
+            "row_number": 97,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План SEO работ по Local: 9 месяц",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_colon_numbered_local_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A101:J101",
+            "row_number": 101,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ по SERM: 9 месяц",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_colon_numbered_serm_banner"
+          }
+        ],
+        "sample_in_block_rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A59:J59",
+            "row_number": 59,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-059",
+              "B": "2026-10-12",
+              "C": "2026-10-19",
+              "D": null,
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_059/edit",
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_supplemental_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A73:J73",
+            "row_number": 73,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-073",
+              "B": "2026-10-01",
+              "C": "2026-10-08",
+              "D": "Выполнено",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_regular_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A98:J98",
+            "row_number": 98,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-098",
+              "B": "2026-10-01",
+              "C": "2026-10-05",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_098/edit",
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_local_substream_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A102:J102",
+            "row_number": 102,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-102",
+              "B": "2026-10-08",
+              "C": "2026-10-13",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_102/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "month_9_serm_substream_task"
+          }
+        ]
+      }
+    },
+    "c_unnumbered_substreams_yearless_and_dated_tracker_shape": {
+      "category_code": "c",
+      "description": "Unnumbered trailing substream banners (П!A186, A226, A264, A292), yearless Month 1 banner (П!A343), and one clearly labeled dated_diagnostic_derived 'Трекер' ordinal '1 месяц' shape from documentation.txt:L117-L120.",
+      "unnumbered_trailing_substream_blocks": [
+        {
+          "preceding_month_banner_range": "П!A148:J148",
+          "preceding_month_header": "План работ на 7 месяц (август 2026)",
+          "banner": {
+            "source_sheet": "П",
+            "source_range": "A186:J186",
+            "row_number": 186,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План SEO работ по Local:",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_trailing_local_after_month_7"
+          },
+          "block_range": "П!A186:J188",
+          "sample_task_row": {
+            "source_sheet": "П",
+            "source_range": "A187:J187",
+            "row_number": 187,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-187",
+              "B": "2026-08-03",
+              "C": "2026-08-31",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_187/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_local_task_august_dates"
+          }
+        },
+        {
+          "preceding_month_banner_range": "П!A189:J189",
+          "preceding_month_header": "План работ на 6 месяц (июль 2026)",
+          "banner": {
+            "source_sheet": "П",
+            "source_range": "A226:J226",
+            "row_number": 226,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План SEO работ по Local:",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_trailing_local_after_month_6"
+          },
+          "block_range": "П!A226:J229",
+          "sample_task_row": {
+            "source_sheet": "П",
+            "source_range": "A227:J227",
+            "row_number": 227,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-227",
+              "B": "2026-07-02",
+              "C": null,
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_227/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_local_task_july_start_date"
+          }
+        },
+        {
+          "preceding_month_banner_range": "П!A230:J230",
+          "preceding_month_header": "План работ на 5 месяц (июнь 2026)",
+          "banner": {
+            "source_sheet": "П",
+            "source_range": "A264:J264",
+            "row_number": 264,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План SEO работ по Local:",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_trailing_local_after_month_5"
+          },
+          "block_range": "П!A264:J268",
+          "sample_task_row": {
+            "source_sheet": "П",
+            "source_range": "A265:J265",
+            "row_number": 265,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-265",
+              "B": "2026-06-04",
+              "C": "2026-06-09",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_265/edit",
+              "F": "Executor-SYN-01",
+              "G": "Реализовано",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_local_task_june_dates"
+          }
+        },
+        {
+          "preceding_month_banner_range": "П!A269:J269",
+          "preceding_month_header": "План работ на 4 месяц (май 2026)",
+          "banner": {
+            "source_sheet": "П",
+            "source_range": "A292:J292",
+            "row_number": 292,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План SEO работ по Local:",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_trailing_local_after_month_4"
+          },
+          "block_range": "П!A292:J297",
+          "sample_task_row": {
+            "source_sheet": "П",
+            "source_range": "A294:J294",
+            "row_number": 294,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-294",
+              "B": "2026-05-13",
+              "C": "2026-05-13",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_294/edit",
+              "F": null,
+              "G": "Согласован",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "unnumbered_local_task_may_dates"
+          }
+        }
+      ],
+      "yearless_month_1_block": {
+        "block_range": "П!A343:J357",
+        "banner": {
+          "source_sheet": "П",
+          "source_range": "A343:J343",
+          "row_number": 343,
+          "cell_types": {
+            "A": "s"
+          },
+          "cells": {
+            "A": "План работ на 1 месяц (февраль)",
+            "B": null,
+            "C": null,
+            "D": null,
+            "E": null,
+            "F": null,
+            "G": null,
+            "H": null,
+            "I": null,
+            "J": null
+          },
+          "structural_role": "yearless_month_1_banner"
+        },
+        "sample_task_rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A344:J344",
+            "row_number": 344,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "G": "s",
+              "I": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-344",
+              "B": "2026-02-16",
+              "C": "2026-02-17",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_344/edit",
+              "F": null,
+              "G": "Согласован",
+              "H": null,
+              "I": "Implementation-Note-SYN-I344",
+              "J": null
+            },
+            "structural_role": "yearless_month_1_dated_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A347:J347",
+            "row_number": 347,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-347",
+              "B": null,
+              "C": null,
+              "D": "Выполнено",
+              "E": null,
+              "F": null,
+              "G": "Согласован",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "yearless_month_1_undated_completed_task"
+          }
+        ]
+      },
+      "dated_diagnostic_derived_tracker_shape": {
+        "evidence_kind": "dated_diagnostic_derived",
+        "source_anchor": "synthetic-diagnostic-tracker-shape",
+        "direct_workbook_inspected": false,
+        "access_status_note": {
+          "tracked_blocked_sheet_google_id": "SYNTHETIC_TRACKER_SHEET_ID",
+          "http_status": 403,
+          "status": "ACCESS_DENIED",
+          "note": "Synthetic representation of an inaccessible tracker sheet used to test conservative shape handling."
+        },
+        "source_sheet": "Трекер",
+        "source_range": "A1:K14",
+        "reported_parser_mode": "tracker (reads A:K)",
+        "synthetic_project_domains": [
+          "tracker-client-a.test",
+          "tracker-client-b.test"
+        ],
+        "synthetic_sheet_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_TRACKER_SHEET_001/edit",
+        "synthetic_rows": [
+          {
+            "row_number": 2,
+            "structural_role": "ordinal_month_banner_without_calendar_month_name",
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "1 месяц"
+            }
+          },
+          {
+            "row_number": 3,
+            "structural_role": "cross_month_task_row_reported_in_exec_497_498",
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Tracker-Task-SYN-001 (tracker-client-a.test)",
+              "B": "2026-09-15",
+              "C": "2026-10-08",
+              "D": "Выполнено"
+            }
+          },
+          {
+            "row_number": 4,
+            "structural_role": "august_start_task_row_reported_in_exec_492_493",
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Tracker-Task-SYN-002 (tracker-client-b.test)",
+              "B": "2026-08-25",
+              "C": "2026-09-18",
+              "D": "В работе"
+            }
+          }
+        ],
+        "dated_2026_10_09_reported_outcome": {
+          "requested_month": "2026-09",
+          "child_error_code": "TASK_PERIOD_NOT_FOUND",
+          "reported_reason": "selectTrackerMonthBlock searched for calendar heading 'сентябрь 2026', missing ordinal '1 месяц'."
+        }
+      }
+    },
+    "d_carryovers_undated_completed_non_dates_and_orphan_row": {
+      "category_code": "d",
+      "description": "58 'Переносится' carryover rows (54 lacking both B:C dates; 4 having B without C including integer B67), completed 'Выполнено' rows lacking B:C dates, non-date values in date columns, and orphan pre-banner row П!A2:J2.",
+      "carryover_summary": {
+        "total_perenositsya_rows": 58,
+        "lacking_both_b_and_c_count": 54,
+        "lacking_both_b_and_c_row_numbers": [
+          61,
+          62,
+          68,
+          69,
+          71,
+          77,
+          78,
+          79,
+          86,
+          87,
+          88,
+          93,
+          94,
+          95,
+          112,
+          123,
+          124,
+          125,
+          126,
+          137,
+          140,
+          142,
+          144,
+          169,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          184,
+          209,
+          210,
+          222,
+          223,
+          224,
+          225,
+          252,
+          253,
+          256,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          289,
+          317,
+          318,
+          321
+        ],
+        "having_b_without_c_count": 4,
+        "having_b_without_c_row_numbers": [
+          67,
+          163,
+          164,
+          242
+        ],
+        "having_c_end_date_count": 0,
+        "sample_undated_carryover_rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A61:J61",
+            "row_number": 61,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-061",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_missing_both_b_and_c"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A62:J62",
+            "row_number": 62,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-062",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_missing_both_b_and_c"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A123:J123",
+            "row_number": 123,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-123",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_missing_both_b_and_c_month_8"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A124:J124",
+            "row_number": 124,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-124",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_missing_both_b_and_c_month_8"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A125:J125",
+            "row_number": 125,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-125",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_missing_both_b_and_c_month_8"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A126:J126",
+            "row_number": 126,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-126",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_missing_both_b_and_c_month_8"
+          }
+        ],
+        "all_4_carryover_rows_with_b_and_null_c": [
+          {
+            "source_sheet": "П",
+            "source_range": "A67:J67",
+            "row_number": 67,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-067",
+              "B": 5,
+              "C": null,
+              "D": "Переносится",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_067/edit",
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_with_integer_b67_anomaly_and_null_c"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A163:J163",
+            "row_number": 163,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-163",
+              "B": "2026-08-24",
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_with_start_date_and_null_c"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A164:J164",
+            "row_number": 164,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-164",
+              "B": "2026-08-24",
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_with_start_date_and_null_c"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A242:J242",
+            "row_number": 242,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-242",
+              "B": "2026-06-24",
+              "C": null,
+              "D": "Переносится",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_242/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "carryover_with_start_date_and_null_c"
+          }
+        ]
+      },
+      "completed_rows_missing_dates": {
+        "lacking_both_b_and_c_count": 9,
+        "lacking_both_b_and_c_row_numbers": [
+          195,
+          229,
+          310,
+          311,
+          322,
+          341,
+          347,
+          348,
+          350
+        ],
+        "having_b_without_c_count": 4,
+        "having_b_without_c_row_numbers": [
+          227,
+          228,
+          297,
+          304
+        ],
+        "featured_rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A195:J195",
+            "row_number": 195,
+            "cell_types": {
+              "A": "s",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-195",
+              "B": null,
+              "C": null,
+              "D": "Выполнено",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "completed_lacking_both_b_and_c_null_g"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A310:J310",
+            "row_number": 310,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-310",
+              "B": null,
+              "C": null,
+              "D": "Выполнено",
+              "E": null,
+              "F": null,
+              "G": "Реализовано",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "completed_lacking_both_b_and_c_implemented_g"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A311:J311",
+            "row_number": 311,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "E": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-311",
+              "B": null,
+              "C": null,
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_311/edit",
+              "F": null,
+              "G": "Реализовано",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "completed_lacking_both_b_and_c_implemented_g_with_doc"
+          }
+        ]
+      },
+      "non_date_values_in_date_columns": {
+        "total_non_date_cells_across_b_c_h_j": 11,
+        "featured_row_slices": [
+          {
+            "source_sheet": "П",
+            "source_range": "A8:J8",
+            "row_number": 8,
+            "cell_types": {
+              "A": "s",
+              "B": "s",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-008",
+              "B": "NonDate-Note-SYN-B008",
+              "C": null,
+              "D": "В работе",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_008/edit",
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "free_text_note_in_start_date_b8"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A65:J65",
+            "row_number": 65,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-065",
+              "B": 4,
+              "C": null,
+              "D": "В работе",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_065/edit",
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "integer_4_in_start_date_b65"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A67:J67",
+            "row_number": 67,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-067",
+              "B": 5,
+              "C": null,
+              "D": "Переносится",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_067/edit",
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "integer_5_in_start_date_b67"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A296:J296",
+            "row_number": 296,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "s",
+              "D": "s",
+              "E": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-296",
+              "B": "2026-05-25",
+              "C": "NonDate-Note-SYN-C296 https://docs.google.com/document/d/SYNTHETIC_DOC_296A/edit https://docs.google.com/document/d/SYNTHETIC_DOC_296B/edit",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_296/edit",
+              "F": null,
+              "G": "Реализовано",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "multiline_note_and_urls_in_end_date_c296"
+          }
+        ],
+        "all_non_date_cells_catalog": [
+          {
+            "source_sheet": "П",
+            "source_range": "B8",
+            "row_number": 8,
+            "column": "B",
+            "cell_types": {
+              "B": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-B008"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "H64",
+            "row_number": 64,
+            "column": "H",
+            "cell_types": {
+              "H": "n"
+            },
+            "value_kind": "integer_in_date_column",
+            "sanitized_value": 30
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "B65",
+            "row_number": 65,
+            "column": "B",
+            "cell_types": {
+              "B": "n"
+            },
+            "value_kind": "integer_in_date_column",
+            "sanitized_value": 4
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "H66",
+            "row_number": 66,
+            "column": "H",
+            "cell_types": {
+              "H": "n"
+            },
+            "value_kind": "integer_in_date_column",
+            "sanitized_value": 30
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "B67",
+            "row_number": 67,
+            "column": "B",
+            "cell_types": {
+              "B": "n"
+            },
+            "value_kind": "integer_in_date_column",
+            "sanitized_value": 5
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "B239",
+            "row_number": 239,
+            "column": "B",
+            "cell_types": {
+              "B": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-B239"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "B282",
+            "row_number": 282,
+            "column": "B",
+            "cell_types": {
+              "B": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-B282"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "H285",
+            "row_number": 285,
+            "column": "H",
+            "cell_types": {
+              "H": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-H285"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "B291",
+            "row_number": 291,
+            "column": "B",
+            "cell_types": {
+              "B": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-B291"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "C296",
+            "row_number": 296,
+            "column": "C",
+            "cell_types": {
+              "C": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-C296 https://docs.google.com/document/d/SYNTHETIC_DOC_296A/edit https://docs.google.com/document/d/SYNTHETIC_DOC_296B/edit"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "H329",
+            "row_number": 329,
+            "column": "H",
+            "cell_types": {
+              "H": "s"
+            },
+            "value_kind": "string_in_date_column",
+            "sanitized_value": "NonDate-Note-SYN-H329"
+          }
+        ]
+      },
+      "orphan_pre_banner_row": {
+        "source_sheet": "П",
+        "source_range": "A2:J2",
+        "row_number": 2,
+        "cell_types": {
+          "A": "s",
+          "E": "s",
+          "F": "s"
+        },
+        "cells": {
+          "A": "Orphan-PreBanner-Task-SYN-002",
+          "B": null,
+          "C": null,
+          "D": null,
+          "E": "Deliverable-Note-SYN-E002",
+          "F": "Executor-SYN-01",
+          "G": null,
+          "H": null,
+          "I": null,
+          "J": null
+        },
+        "structural_role": "orphan_row_above_first_section_banner_a3"
+      }
+    },
+    "e_cross_month_task_dates": {
+      "category_code": "e",
+      "description": "Cross-month task dates inside a named monthly section block (П!A4:J4 with 2026-10-30 inside Month 10 ноябрь 2026 block П!A3:J16) plus full sanitized Month 8 (сентябрь 2026) slice П!A116:J144 with dated snapshot comparison caveat against 2026-10-09 execution 502/503.",
+      "month_10_cross_month_slice": {
+        "source_sheet": "П",
+        "source_range": "A3:J6",
+        "enclosing_banner_text": "План работ на 10 месяц (ноябрь 2026) (дополнительный)",
+        "cross_month_row_number": 4,
+        "cross_month_date_observed": "2026-10-30",
+        "enclosing_banner_calendar_month": "2026-11",
+        "rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A3:J3",
+            "row_number": 3,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ на 10 месяц (ноябрь 2026) (дополнительный)",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "enclosing_month_10_supplemental_banner"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A4:J4",
+            "row_number": 4,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-004",
+              "B": "2026-10-30",
+              "C": "2026-10-30",
+              "D": "Требует доработки",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_004/edit",
+              "F": "Executor-SYN-02",
+              "G": "Требует доработки",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "cross_month_october_date_inside_november_block"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A5:J5",
+            "row_number": 5,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s",
+              "G": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-005",
+              "B": "2026-11-04",
+              "C": "2026-11-05",
+              "D": "Требует доработки",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_005/edit",
+              "F": "Executor-SYN-02",
+              "G": "Требует доработки",
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "in_month_november_date_sibling_task"
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A6:J6",
+            "row_number": 6,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-006",
+              "B": "2026-11-06",
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": "Executor-SYN-02",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            },
+            "structural_role": "in_month_november_start_only_sibling_task"
+          }
+        ]
+      },
+      "month_8_september_2026_full_block_slice": {
+        "source_sheet": "П",
+        "source_range": "A116:J144",
+        "banner_row_number": 116,
+        "block_end_row_number": 144,
+        "dated_snapshot_caveat": "On 2026-10-09 (documentation.txt:L113-L115), execution 502/503 reported 'П' with 287 rows and October task dates inside 'План работ на 8 месяц (сентябрь 2026)'. In the 2026-11-12 357-row export, Month 9 and Month 10 blocks occupy П!A3:J115 above П!A116 and all 16 dated rows inside П!A116:J144 carry 2026-09-01..2026-09-30 dates (alongside 8 undated 'Переносится' rows and 4 undated subheading/check rows). Because no 2026-10-09 workbook snapshot is preserved locally, the 2026-11-12 state is consistent with intervening sheet edits and does NOT disprove the dated 2026-10-09 diagnostic.",
+        "rows": [
+          {
+            "source_sheet": "П",
+            "source_range": "A116:J116",
+            "row_number": 116,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "План работ на 8 месяц (сентябрь 2026)",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A117:J117",
+            "row_number": 117,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "Subheading-SYN-117",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A118:J118",
+            "row_number": 118,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-118",
+              "B": "2026-09-02",
+              "C": "2026-09-02",
+              "D": "Выполнено",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A119:J119",
+            "row_number": 119,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-119",
+              "B": "2026-09-02",
+              "C": "2026-09-03",
+              "D": "Выполнено",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A120:J120",
+            "row_number": 120,
+            "cell_types": {
+              "A": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-120",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A121:J121",
+            "row_number": 121,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-121",
+              "B": "2026-09-01",
+              "C": "2026-09-30",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_121/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A122:J122",
+            "row_number": 122,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-122",
+              "B": "2026-09-30",
+              "C": "2026-09-30",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_122/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A123:J123",
+            "row_number": 123,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-123",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A124:J124",
+            "row_number": 124,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-124",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A125:J125",
+            "row_number": 125,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-125",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A126:J126",
+            "row_number": 126,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-126",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A127:J127",
+            "row_number": 127,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "Subheading-SYN-127",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A128:J128",
+            "row_number": 128,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-128",
+              "B": "2026-09-03",
+              "C": "2026-09-03",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_128/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A129:J129",
+            "row_number": 129,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-129",
+              "B": "2026-09-22",
+              "C": "2026-09-22",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_129/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A130:J130",
+            "row_number": 130,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-130",
+              "B": "2026-09-04",
+              "C": "2026-09-04",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_130/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A131:J131",
+            "row_number": 131,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-131",
+              "B": "2026-09-21",
+              "C": "2026-09-21",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_131/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A132:J132",
+            "row_number": 132,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-132",
+              "B": "2026-09-21",
+              "C": "2026-09-22",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_132/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A133:J133",
+            "row_number": 133,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-133",
+              "B": "2026-09-23",
+              "C": "2026-09-24",
+              "D": "Выполнено",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A134:J134",
+            "row_number": 134,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-134",
+              "B": "2026-09-01",
+              "C": "2026-09-01",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_134/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A135:J135",
+            "row_number": 135,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-135",
+              "B": "2026-09-25",
+              "C": "2026-09-28",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_135/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A136:J136",
+            "row_number": 136,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-136",
+              "B": "2026-09-02",
+              "C": "2026-09-30",
+              "D": "Выполнено",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A137:J137",
+            "row_number": 137,
+            "cell_types": {
+              "A": "s",
+              "D": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-137",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A138:J138",
+            "row_number": 138,
+            "cell_types": {
+              "A": "s"
+            },
+            "cells": {
+              "A": "Subheading-SYN-138",
+              "B": null,
+              "C": null,
+              "D": null,
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A139:J139",
+            "row_number": 139,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-139",
+              "B": "2026-09-04",
+              "C": "2026-09-04",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_139/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A140:J140",
+            "row_number": 140,
+            "cell_types": {
+              "A": "s",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-140",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A141:J141",
+            "row_number": 141,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s",
+              "F": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-141",
+              "B": "2026-09-04",
+              "C": "2026-09-04",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_141/edit",
+              "F": "Executor-SYN-01",
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A142:J142",
+            "row_number": 142,
+            "cell_types": {
+              "A": "s",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-142",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A143:J143",
+            "row_number": 143,
+            "cell_types": {
+              "A": "s",
+              "B": "d",
+              "C": "d",
+              "D": "s",
+              "E": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-143",
+              "B": "2026-09-29",
+              "C": "2026-09-30",
+              "D": "Выполнено",
+              "E": "https://docs.google.com/document/d/SYNTHETIC_DOC_143/edit",
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          },
+          {
+            "source_sheet": "П",
+            "source_range": "A144:J144",
+            "row_number": 144,
+            "cell_types": {
+              "A": "s",
+              "D": "s"
+            },
+            "cells": {
+              "A": "Task-SYN-144",
+              "B": null,
+              "C": null,
+              "D": "Переносится",
+              "E": null,
+              "F": null,
+              "G": null,
+              "H": null,
+              "I": null,
+              "J": null
+            }
+          }
+        ]
+      }
+    },
+    "f_sibling_capacity_budget_tabs": {
+      "category_code": "f",
+      "description": "Sanitized A1:L10 slices of sibling tabs 'план' (including 'Март - доп. план' at план!H2) and 'план (раб)', demonstrating structural incompatibility with 'П' A:J task execution rows.",
+      "plan_tab_slice": {
+        "source_sheet": "план",
+        "source_range": "A1:L10",
+        "sheet_stats": {
+          "source_sheet": "план",
+          "populated_range": "A1:L31",
+          "xml_dimension": "A1:L49",
+          "last_populated_row": 31,
+          "last_populated_col": 12,
+          "populated_cells": 128,
+          "formula_cells": 37
+        },
+        "incompatibility_with_p_schema": [
+          "Layout spans A:L (two side-by-side 5-column minute-budget tables A:E and H:L separated by empty F:G) rather than single A:J task table.",
+          "Columns B and C hold integer task counts and per-item minutes (openpyxl type 'n') instead of start/end dates ('Дата начала', 'Дата окончания').",
+          "Column D holds Excel product/sum formulas ('=SUM(...)', '=B4*C4', type 'f') instead of task status strings ('Статус по задаче').",
+          "Columns E and G hold budget-balance formulas or empty separator cells rather than deliverable URLs ('Ссылка на документ') and file statuses ('Статус файла').",
+          "Row 2 contains capacity labels 'Март' (A2) and 'Март - доп. план' (H2) with minute budgets (C2, J2) and zero task execution dates."
+        ],
+        "rows": [
+          {
+            "source_sheet": "план",
+            "source_range": "A1:L1",
+            "row_number": 1,
+            "cell_types": {
+              "A": "s",
+              "B": "s",
+              "C": "s",
+              "D": "s",
+              "E": "s",
+              "H": "s",
+              "I": "s",
+              "J": "s",
+              "K": "s",
+              "L": "s"
+            },
+            "cells": {
+              "A": "Задача",
+              "B": "кол-во",
+              "C": "Время",
+              "D": "Время на выполнение (Total-Minutes-SYN)",
+              "E": "Budget-Balance-SYN",
+              "H": "Задача",
+              "I": "кол-во",
+              "J": "Время",
+              "K": "Время на выполнение (Total-Minutes-SYN)",
+              "L": "Budget-Balance-SYN"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A2:L2",
+            "row_number": 2,
+            "cell_types": {
+              "A": "s",
+              "B": "s",
+              "C": "n",
+              "D": "f",
+              "E": "f",
+              "H": "s",
+              "I": "s",
+              "J": "n",
+              "K": "f",
+              "L": "f"
+            },
+            "cells": {
+              "A": "Март",
+              "B": "Budget-Unit-SYN",
+              "C": 1000,
+              "D": "=SUM(D3:D28)",
+              "E": "=C2-D2",
+              "H": "Март - доп. план",
+              "I": "Budget-Unit-SYN",
+              "J": 4000,
+              "K": "=SUM(K3:K36)",
+              "L": "=J2-K2"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A3:L3",
+            "row_number": 3,
+            "cell_types": {
+              "H": "s"
+            },
+            "cells": {
+              "H": "Budget-Item-SYN-PLAN-H03"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A4:L4",
+            "row_number": 4,
+            "cell_types": {
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "D": "=B4*C4",
+              "H": "Budget-Item-SYN-PLAN-H04",
+              "I": 21,
+              "J": 60,
+              "K": "=I4*J4"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A5:L5",
+            "row_number": 5,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLAN-A05",
+              "B": 1,
+              "C": 100,
+              "D": "=B5*C5",
+              "H": "Budget-Item-SYN-PLAN-H05",
+              "I": 21,
+              "J": 15,
+              "K": "=I5*J5"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A6:L6",
+            "row_number": 6,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLAN-A06",
+              "B": 1,
+              "C": 100,
+              "D": "=B6*C6",
+              "H": "Budget-Item-SYN-PLAN-H06",
+              "I": 4,
+              "J": 60,
+              "K": "=I6*J6"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A7:L7",
+            "row_number": 7,
+            "cell_types": {
+              "A": "s",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLAN-A07",
+              "C": 0,
+              "D": "=B7*C7",
+              "H": "Budget-Item-SYN-PLAN-H07",
+              "I": 4,
+              "J": 60,
+              "K": "=I7*J7"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A8:L8",
+            "row_number": 8,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLAN-A08",
+              "B": 10,
+              "C": 30,
+              "D": "=B8*C8",
+              "H": "Budget-Item-SYN-PLAN-H08",
+              "I": 21,
+              "J": 30,
+              "K": "=I8*J8"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A9:L9",
+            "row_number": 9,
+            "cell_types": {
+              "A": "s",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLAN-A09",
+              "H": "Budget-Item-SYN-PLAN-H09",
+              "I": 4,
+              "J": 60,
+              "K": "=I9*J9"
+            }
+          },
+          {
+            "source_sheet": "план",
+            "source_range": "A10:L10",
+            "row_number": 10,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLAN-A10",
+              "B": 3,
+              "C": 15,
+              "D": "=B10*C10",
+              "H": "Budget-Item-SYN-PLAN-H10"
+            }
+          }
+        ]
+      },
+      "plan_rab_tab_slice": {
+        "source_sheet": "план (раб)",
+        "source_range": "A1:L10",
+        "sheet_stats": {
+          "source_sheet": "план (раб)",
+          "populated_range": "A1:L47",
+          "xml_dimension": "A1:L53",
+          "last_populated_row": 47,
+          "last_populated_col": 12,
+          "populated_cells": 214,
+          "formula_cells": 57
+        },
+        "incompatibility_with_p_schema": [
+          "Layout spans A:L (two side-by-side 5-column minute-budget tables A:E and H:L separated by empty F:G) rather than single A:J task table.",
+          "Columns B and C hold integer task counts and per-item minutes (openpyxl type 'n') instead of start/end dates ('Дата начала', 'Дата окончания').",
+          "Column D holds Excel product/sum formulas ('=SUM(...)', '=B4*C4', type 'f') instead of task status strings ('Статус по задаче').",
+          "Columns E and G hold budget-balance formulas or empty separator cells rather than deliverable URLs ('Ссылка на документ') and file statuses ('Статус файла').",
+          "Row 2 contains capacity labels 'Март' (A2) and 'Март - доп. план' (H2) with minute budgets (C2, J2) and zero task execution dates."
+        ],
+        "rows": [
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A1:L1",
+            "row_number": 1,
+            "cell_types": {
+              "A": "s",
+              "B": "s",
+              "C": "s",
+              "D": "s",
+              "E": "s",
+              "H": "s",
+              "I": "s",
+              "J": "s",
+              "K": "s",
+              "L": "s"
+            },
+            "cells": {
+              "A": "Задача",
+              "B": "кол-во",
+              "C": "Время",
+              "D": "Время на выполнение (Total-Minutes-SYN)",
+              "E": "Budget-Balance-SYN",
+              "H": "Задача",
+              "I": "кол-во",
+              "J": "Время",
+              "K": "Время на выполнение (Total-Minutes-SYN)",
+              "L": "Budget-Balance-SYN"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A2:L2",
+            "row_number": 2,
+            "cell_types": {
+              "A": "s",
+              "B": "s",
+              "C": "n",
+              "D": "f",
+              "E": "f",
+              "H": "s",
+              "I": "s",
+              "J": "n",
+              "K": "f",
+              "L": "f"
+            },
+            "cells": {
+              "A": "Март",
+              "B": "Budget-Unit-SYN",
+              "C": 4410,
+              "D": "=SUM(D4:D47)",
+              "E": "=C2-D2",
+              "H": "Март - доп. план",
+              "I": "Budget-Unit-SYN",
+              "J": 4000,
+              "K": "=SUM(K3:K40)",
+              "L": "=J2-K2"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A3:L3",
+            "row_number": 3,
+            "cell_types": {
+              "A": "s",
+              "H": "s"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A03",
+              "H": "Budget-Item-SYN-PLANRAB-H03"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A4:L4",
+            "row_number": 4,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A04",
+              "B": 3,
+              "C": 10,
+              "D": "=B4*C4",
+              "H": "Budget-Item-SYN-PLANRAB-H04",
+              "I": 21,
+              "J": 60,
+              "K": "=I4*J4"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A5:L5",
+            "row_number": 5,
+            "cell_types": {
+              "A": "s",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A05",
+              "C": 60,
+              "D": "=B5*C5",
+              "H": "Budget-Item-SYN-PLANRAB-H05",
+              "I": 21,
+              "J": 15,
+              "K": "=I5*J5"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A6:L6",
+            "row_number": 6,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A06",
+              "B": 1,
+              "C": 100,
+              "D": "=B6*C6",
+              "H": "Budget-Item-SYN-PLANRAB-H06",
+              "I": 4,
+              "J": 60,
+              "K": "=I6*J6"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A7:L7",
+            "row_number": 7,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A07",
+              "B": 10,
+              "C": 20,
+              "D": "=B7*C7",
+              "H": "Budget-Item-SYN-PLANRAB-H07",
+              "I": 4,
+              "J": 60,
+              "K": "=I7*J7"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A8:L8",
+            "row_number": 8,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A08",
+              "B": 10,
+              "C": 30,
+              "D": "=B8*C8",
+              "H": "Budget-Item-SYN-PLANRAB-H08",
+              "I": 21,
+              "J": 30,
+              "K": "=I8*J8"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A9:L9",
+            "row_number": 9,
+            "cell_types": {
+              "A": "s",
+              "B": "n",
+              "C": "n",
+              "D": "f",
+              "H": "s",
+              "I": "n",
+              "J": "n",
+              "K": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A09",
+              "B": 10,
+              "C": 10,
+              "D": "=B9*C9",
+              "H": "Budget-Item-SYN-PLANRAB-H09",
+              "I": 4,
+              "J": 60,
+              "K": "=I9*J9"
+            }
+          },
+          {
+            "source_sheet": "план (раб)",
+            "source_range": "A10:L10",
+            "row_number": 10,
+            "cell_types": {
+              "A": "s",
+              "D": "f"
+            },
+            "cells": {
+              "A": "Budget-Item-SYN-PLANRAB-A10",
+              "D": "=B10*C10"
+            }
+          }
+        ]
+      }
+    },
+    "g_observed_status_pairs_inventory": {
+      "category_code": "g",
+      "description": "Complete sanitized inventory of observed (D: Статус по задаче, G: Статус файла) pairs across all 329 non-banner non-empty rows in 'П', proving 0 literal 'Ожидаем от клиента' values in column D.",
+      "source_sheet": "П",
+      "source_range": "A2:J357",
+      "total_non_banner_non_empty_rows": 329,
+      "distinct_pair_count": 12,
+      "literal_ozhidaem_ot_klienta_in_col_d_count": 0,
+      "literal_ozhidaem_ot_klienta_in_col_g_count": 0,
+      "client_or_approval_waiting_candidates_in_col_g": [
+        {
+          "file_status_col_g": "Ожидаем реализации",
+          "count": 12
+        },
+        {
+          "file_status_col_g": "Ожидает согласование",
+          "count": 3
+        },
+        {
+          "file_status_col_g": "Ожидаем данных",
+          "count": 1
+        }
+      ],
+      "pairs": [
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": null,
+          "count": 106,
+          "sample_source_ranges": [
+            "П!A19:J19",
+            "П!A21:J21",
+            "П!A47:J47",
+            "П!A64:J64",
+            "П!A66:J66",
+            "П!A73:J73"
+          ],
+          "sample_row_numbers": [
+            19,
+            21,
+            47,
+            64,
+            66,
+            73
+          ]
+        },
+        {
+          "task_status_col_d": null,
+          "task_status_col_d_trimmed": null,
+          "file_status_col_g": null,
+          "count": 67,
+          "sample_source_ranges": [
+            "П!A2:J2",
+            "П!A6:J6",
+            "П!A7:J7",
+            "П!A9:J9",
+            "П!A10:J10",
+            "П!A12:J12"
+          ],
+          "sample_row_numbers": [
+            2,
+            6,
+            7,
+            9,
+            10,
+            12
+          ]
+        },
+        {
+          "task_status_col_d": "Переносится",
+          "task_status_col_d_trimmed": "Переносится",
+          "file_status_col_g": null,
+          "count": 58,
+          "sample_source_ranges": [
+            "П!A61:J61",
+            "П!A62:J62",
+            "П!A67:J67",
+            "П!A68:J68",
+            "П!A69:J69",
+            "П!A71:J71"
+          ],
+          "sample_row_numbers": [
+            61,
+            62,
+            67,
+            68,
+            69,
+            71
+          ]
+        },
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": "Реализовано",
+          "count": 48,
+          "sample_source_ranges": [
+            "П!A233:J233",
+            "П!A234:J234",
+            "П!A235:J235",
+            "П!A236:J236",
+            "П!A237:J237",
+            "П!A240:J240"
+          ],
+          "sample_row_numbers": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            240
+          ]
+        },
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": "Согласован",
+          "count": 15,
+          "sample_source_ranges": [
+            "П!A13:J13",
+            "П!A14:J14",
+            "П!A109:J109",
+            "П!A232:J232",
+            "П!A275:J275",
+            "П!A294:J294"
+          ],
+          "sample_row_numbers": [
+            13,
+            14,
+            109,
+            232,
+            275,
+            294
+          ]
+        },
+        {
+          "task_status_col_d": "В работе",
+          "task_status_col_d_trimmed": "В работе",
+          "file_status_col_g": null,
+          "count": 13,
+          "sample_source_ranges": [
+            "П!A8:J8",
+            "П!A25:J25",
+            "П!A38:J38",
+            "П!A39:J39",
+            "П!A40:J40",
+            "П!A42:J42"
+          ],
+          "sample_row_numbers": [
+            8,
+            25,
+            38,
+            39,
+            40,
+            42
+          ]
+        },
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": "Ожидаем реализации",
+          "count": 12,
+          "sample_source_ranges": [
+            "П!A208:J208",
+            "П!A215:J215",
+            "П!A244:J244",
+            "П!A245:J245",
+            "П!A246:J246",
+            "П!A247:J247"
+          ],
+          "sample_row_numbers": [
+            208,
+            215,
+            244,
+            245,
+            246,
+            247
+          ]
+        },
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": "Ожидает согласование",
+          "count": 3,
+          "sample_source_ranges": [
+            "П!A11:J11",
+            "П!A51:J51",
+            "П!A115:J115"
+          ],
+          "sample_row_numbers": [
+            11,
+            51,
+            115
+          ]
+        },
+        {
+          "task_status_col_d": "Запланировано ",
+          "task_status_col_d_trimmed": "Запланировано",
+          "file_status_col_g": null,
+          "count": 3,
+          "sample_source_ranges": [
+            "П!A23:J23",
+            "П!A26:J26",
+            "П!A49:J49"
+          ],
+          "sample_row_numbers": [
+            23,
+            26,
+            49
+          ],
+          "whitespace_note": "Raw cell string in column D carries a trailing space ('Запланировано ')."
+        },
+        {
+          "task_status_col_d": "Требует доработки",
+          "task_status_col_d_trimmed": "Требует доработки",
+          "file_status_col_g": "Требует доработки",
+          "count": 2,
+          "sample_source_ranges": [
+            "П!A4:J4",
+            "П!A5:J5"
+          ],
+          "sample_row_numbers": [
+            4,
+            5
+          ]
+        },
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": "Не требует согласования",
+          "count": 1,
+          "sample_source_ranges": [
+            "П!A254:J254"
+          ],
+          "sample_row_numbers": [
+            254
+          ]
+        },
+        {
+          "task_status_col_d": "Выполнено",
+          "task_status_col_d_trimmed": "Выполнено",
+          "file_status_col_g": "Ожидаем данных",
+          "count": 1,
+          "sample_source_ranges": [
+            "П!A286:J286"
+          ],
+          "sample_row_numbers": [
+            286
+          ]
+        }
+      ]
+    }
+  }
+}

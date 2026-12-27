@@ -1,0 +1,2443 @@
+{
+  "schema_version": "1.0.0",
+  "stage_id": "tasks-adapter",
+  "fixture_pack_id": "n8n-tasks-adapter-cases",
+  "created_on": "2026-11-17",
+  "synthetic_only": true,
+  "contains_client_task_prose": false,
+  "epistemic_disclaimer": "Synthetic and sanitized inputs. Reference cases point to tracked sanitized fixtures. Expectations cover legacy compatibility and automatic named-plan / tracker selection rules while keeping open policy questions (POLICY-01..04) explicitly tracked.",
+  "conventions": {
+    "row_array_conversion": "A..J for П / A..K for Трекер, trailing empty cells trimmed",
+    "error_code_null_means_success": true,
+    "node094_response_shape": "Google Sheets values.get response object as received by tasks-normalize (read failures carry a top-level error object)"
+  },
+  "privacy_canaries": [
+    "CANARY_PRIVATE_TASK_PROSE_901",
+    "https://docs.google.com/document/d/CANARY_SECRET_DOC_902/edit"
+  ],
+  "cases": [
+    {
+      "case_id": "N8N-TC-01-2026-09",
+      "title": "Real sanitized 357-row П reference (RC-01), requested 2026-09",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "source_fixture_ref": {
+        "file": "fixtures/tracker-recognition/recognition-cases.json",
+        "case_id": "RC-01"
+      },
+      "conversion": {
+        "value_render_option": "FORMATTED_VALUE",
+        "row_array_conversion": "A..J for П / A..K for Трекер, trailing empty cells trimmed",
+        "rc01_cells_object_to_array": "row.cells[A..J] by column letter, missing letters -> '', then trailing '' trimmed; formatting fields dropped (values-only)"
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "classified",
+        "counts": {
+          "completed": 18,
+          "waiting_client": 0,
+          "next_plan": 49
+        },
+        "ledger_counts": {
+          "total_input_rows": 357,
+          "accounted_row_count": 357,
+          "silent_row_loss_count": 0,
+          "banner_plus_in_block_content_row_count": 350
+        },
+        "values_only_note": "RC-01 expected_row_accounting (22 banners) was measured with format metadata; values-only partitioning may reclassify a style-only banner as content, so only banner+content (350) and full accounting are asserted.",
+        "sidecar": {
+          "short_rows_preserved": true,
+          "absolute_coordinates_preserved": true,
+          "named_additional_substream_blocks_separate": true
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-01-2026-11",
+      "title": "Real sanitized 357-row П reference (RC-01), requested 2026-11",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-11",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-11",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "source_fixture_ref": {
+        "file": "fixtures/tracker-recognition/recognition-cases.json",
+        "case_id": "RC-01"
+      },
+      "conversion": {
+        "value_render_option": "FORMATTED_VALUE",
+        "row_array_conversion": "A..J for П / A..K for Трекер, trailing empty cells trimmed",
+        "rc01_cells_object_to_array": "row.cells[A..J] by column letter, missing letters -> '', then trailing '' trimmed; formatting fields dropped (values-only)"
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "classified",
+        "counts": {
+          "completed": 7,
+          "waiting_client": 2,
+          "next_plan": 0
+        },
+        "ledger_counts": {
+          "total_input_rows": 357,
+          "accounted_row_count": 357,
+          "silent_row_loss_count": 0,
+          "banner_plus_in_block_content_row_count": 350
+        },
+        "values_only_note": "RC-01 expected_row_accounting (22 banners) was measured with format metadata; values-only partitioning may reclassify a style-only banner as content, so only banner+content (350) and full accounting are asserted.",
+        "sidecar": {
+          "short_rows_preserved": true,
+          "absolute_coordinates_preserved": true,
+          "named_additional_substream_blocks_separate": true
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-02",
+      "title": "Accepted real Трекер 50-row reference (RT-01), requested 2026-10",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-10",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-10",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "source_fixture_ref": {
+        "file": "fixtures/tracker-recognition/real-tracker-reporting-cases.json",
+        "case_id": "RT-01"
+      },
+      "conversion": {
+        "value_render_option": "FORMATTED_VALUE",
+        "row_array_conversion": "A..J for П / A..K for Трекер, trailing empty cells trimmed"
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "DEC_OPEN_02_REPORT_MONTH_SELECTION",
+        "counts": {
+          "total_input_rows": 50,
+          "task_rows": 45,
+          "complete_date_pairs": 23,
+          "undated_tasks": 22,
+          "fabricated_year_count": 0
+        },
+        "sidecar": {
+          "repeated_ordinals_preserved": [
+            "1 месяц",
+            "2 месяц",
+            "3 месяц"
+          ],
+          "trailing_stub_row": "A50",
+          "paired_heading_year_missing": true
+        },
+        "analysis_context": null,
+        "decision_refs": [
+          "POLICY-02"
+        ]
+      }
+    },
+    {
+      "case_id": "N8N-TC-02-K-overlay",
+      "title": "RT-01 with column K populated on 2 synthetic rows and trailing blanks omitted on undated rows",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-10",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-10",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "source_fixture_ref": {
+        "file": "fixtures/tracker-recognition/real-tracker-reporting-cases.json",
+        "case_id": "RT-01"
+      },
+      "conversion": {
+        "value_render_option": "FORMATTED_VALUE",
+        "row_array_conversion": "A..J for П / A..K for Трекер, trailing empty cells trimmed"
+      },
+      "overlay": {
+        "set_column_K": [
+          {
+            "row_number": 3,
+            "value": "SYN K note 1"
+          },
+          {
+            "row_number": 10,
+            "value": "SYN K note 2"
+          }
+        ],
+        "trim_trailing_empty_on_undated_rows": true
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "DEC_OPEN_02_REPORT_MONTH_SELECTION",
+        "counts": {
+          "total_input_rows": 50,
+          "task_rows": 45,
+          "complete_date_pairs": 23,
+          "undated_tasks": 22,
+          "column_K_values_preserved": 2,
+          "fabricated_year_count": 0
+        },
+        "sidecar": {
+          "short_rows_preserved": true,
+          "trailing_stub_row": "A50"
+        },
+        "analysis_context": null
+      }
+    },
+    {
+      "case_id": "N8N-TC-03A",
+      "title": "Legacy single-month Трекер with row-year evidence (full 10-col header)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "Технический блок:"
+          ],
+          [
+            "",
+            "Ежемесячный отчёт SYN",
+            "01.09.2026",
+            "30.09.2026",
+            "Выполнено"
+          ],
+          [
+            "",
+            "SYN задача выполнена",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено",
+            "",
+            "Согласовано"
+          ],
+          [
+            "",
+            "SYN задача ждёт клиента",
+            "03.09.2026",
+            "12.09.2026",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN перекрытие",
+            "04.09.2026",
+            "14.09.2026",
+            "Выполнено",
+            "",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN внутреннее ожидание",
+            "05.09.2026",
+            "15.09.2026",
+            "Ожидает отправки клиенту"
+          ],
+          [
+            "",
+            "SYN перенос",
+            "06.09.2026",
+            "20.09.2026",
+            "Переносится"
+          ],
+          [
+            "",
+            "SYN короткая строка"
+          ],
+          [
+            "Октябрь"
+          ],
+          [
+            "",
+            "SYN следующий месяц",
+            "01.10.2026",
+            "15.10.2026",
+            "В работе"
+          ]
+        ]
+      },
+      "variants": [
+        {
+          "variant_id": "short_header",
+          "header_row": [
+            "Рабочий месяц",
+            "Задача"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_compatible",
+        "differential_vs_frozen095": true,
+        "warnings_substrings": [
+          "не содержит явных границ"
+        ],
+        "counts": {
+          "completed": 2,
+          "waiting_client": 2,
+          "next_plan": 1
+        },
+        "metrics": {
+          "current_tasks_total": 6,
+          "excluded_meta_rows_current": 1
+        },
+        "period_bounds": {
+          "start": null,
+          "end": null
+        },
+        "tree": {
+          "parent_rows": [
+            "Технический блок:"
+          ],
+          "meta_rows": [
+            "Ежемесячный отчёт SYN"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-03B",
+      "title": "Dateless single-month fallback (characterized)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2035-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2035-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN без дат 1",
+            "",
+            "",
+            "Выполнено"
+          ],
+          [
+            "",
+            "SYN без дат 2",
+            "",
+            "",
+            "В работе"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_dateless_fallback",
+        "warnings_min_count": 1,
+        "warnings_substrings": [
+          "нет дат"
+        ],
+        "provenance": {
+          "owner_approved_rule": false
+        },
+        "metrics": {
+          "current_tasks_total": 2
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-03C-explicit",
+      "title": "Headerless Трекер with explicit working_month_leading (CR04-04)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": [],
+        "column_schema": "working_month_leading"
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "filler_row_note": "Row 1 is an empty non-banner filler: legacy tasks-normalize always drops row 1 as the header slot, so a headerless sheet starting with a banner would lose it. The filler keeps the banner on row 2 without introducing header labels.",
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_compatible",
+        "metrics": {
+          "current_tasks_total": 1
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-03C-implicit",
+      "title": "Headerless Трекер without column_schema (CR04-04)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "COLUMN_SCHEMA_UNKNOWN"
+      }
+    },
+    {
+      "case_id": "N8N-TC-04A",
+      "title": "Explicit-range П legacy_plan_b_link_c_status schema (CR04-03)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Ссылка",
+            "Статус по задаче",
+            "Статус проверки",
+            "Статус сдачи",
+            "Дата сдачи",
+            "Исполнитель",
+            "Дата выполнения",
+            "Комментарий"
+          ],
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN задача A",
+            "https://example.invalid/syn-a",
+            "Выполнено",
+            "Проверено",
+            "Сдано",
+            "25.09.2026",
+            "SYN исп."
+          ],
+          [
+            "План работ на 9 месяц (01.10.2026 - 31.10.2026)"
+          ],
+          [
+            "SYN задача B",
+            "",
+            "В работе"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "explicit_range",
+        "period_bounds": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "plan_layout_kind": "legacy_plan_b_link_c_status",
+        "counts": {
+          "completed": 1,
+          "waiting_client": 0,
+          "next_plan": 1
+        },
+        "field_mapping": {
+          "link": "B",
+          "task_status": "C"
+        },
+        "metrics": {
+          "current_tasks_total": 1
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-04B",
+      "title": "Explicit-range П observed_plan_task_leading schema (CR04-03)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN задача A",
+            "01.09.2026",
+            "20.09.2026",
+            "Выполнено",
+            "https://example.invalid/syn-a",
+            "SYN исп.",
+            "Ожидает согласование"
+          ],
+          [
+            "План работ на 9 месяц (01.10.2026 - 31.10.2026)"
+          ],
+          [
+            "SYN задача B",
+            "01.10.2026",
+            "15.10.2026",
+            "В работе"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "explicit_range",
+        "period_bounds": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "plan_layout_kind": "observed_plan_task_leading",
+        "counts": {
+          "completed": 1,
+          "waiting_client": 1,
+          "next_plan": 1
+        },
+        "field_mapping": {
+          "start_date": "B",
+          "end_date": "C",
+          "task_status": "D",
+          "link": "E",
+          "executor": "F",
+          "file_status": "G"
+        },
+        "legacy_mapper_is_not_oracle": true,
+        "metrics": {
+          "current_tasks_total": 1
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-04C",
+      "title": "Headerless П without column_schema fails closed",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN задача A",
+            "01.09.2026",
+            "20.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "COLUMN_SCHEMA_UNKNOWN"
+      }
+    },
+    {
+      "case_id": "N8N-TC-05A",
+      "title": "Invalid calendar range",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (31.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "INVALID_OR_INVERTED_RANGE",
+        "sidecar": {
+          "original_heading": "План работ на 8 месяц (31.09.2026 - 30.09.2026)",
+          "heading_coordinate": "A2"
+        },
+        "date_rollover": false,
+        "fabricated_next_period_bounds": false
+      }
+    },
+    {
+      "case_id": "N8N-TC-05B",
+      "title": "Inverted range",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (30.09.2026 - 01.09.2026)"
+          ],
+          [
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "INVALID_OR_INVERTED_RANGE",
+        "sidecar": {
+          "original_heading": "План работ на 8 месяц (30.09.2026 - 01.09.2026)",
+          "heading_coordinate": "A2"
+        },
+        "date_rollover": false,
+        "fabricated_next_period_bounds": false
+      }
+    },
+    {
+      "case_id": "N8N-TC-06A",
+      "title": "Explicit-range block followed by SERM/additional/named banners",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN задача 1",
+            "01.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ],
+          [
+            "План работ по SERM: 8 месяц"
+          ],
+          [
+            "SYN serm",
+            "01.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ],
+          [
+            "(дополнительный)"
+          ],
+          [
+            "SYN доп",
+            "",
+            "",
+            "В работе"
+          ],
+          [
+            "Октябрь 2026"
+          ],
+          [
+            "SYN окт",
+            "01.10.2026",
+            "05.10.2026"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "BOUNDARY_UNCERTAIN",
+        "absorbed_later_rows": 0
+      }
+    },
+    {
+      "case_id": "N8N-TC-06B-1",
+      "title": "Legacy Сентябрь followed by 'Сентябрь - Октябрь'",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ],
+          [
+            "Сентябрь - Октябрь"
+          ],
+          [
+            "",
+            "SYN позже",
+            "",
+            "",
+            "В работе"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "BOUNDARY_UNCERTAIN",
+        "absorbed_later_rows": 0
+      }
+    },
+    {
+      "case_id": "N8N-TC-06B-2",
+      "title": "Legacy Сентябрь followed by '2 месяц'",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ],
+          [
+            "2 месяц"
+          ],
+          [
+            "",
+            "SYN позже",
+            "",
+            "",
+            "В работе"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "BOUNDARY_UNCERTAIN",
+        "absorbed_later_rows": 0
+      }
+    },
+    {
+      "case_id": "N8N-TC-06C",
+      "title": "Values-only concealed A-only row inside block",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN задача 1",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ],
+          [
+            "SYN скрытая подпись"
+          ],
+          [
+            "",
+            "SYN задача 2",
+            "03.09.2026",
+            "11.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "BOUNDARY_UNCERTAIN",
+        "sidecar": {
+          "style_boundary_uncertainty": true,
+          "format_metadata_available": false
+        },
+        "survives_json_round_trip": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-07A",
+      "title": "Single block with cross-month dates",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN кросс-месяц",
+            "30.08.2026",
+            "05.09.2026",
+            "Выполнено",
+            "В работе",
+            "",
+            "Ожидает согласование"
+          ],
+          [
+            "SYN норм",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "DEC_OPEN_03_ROW_POLICY",
+        "recognizer_selected_block_non_null": true,
+        "decision_refs": [
+          "POLICY-03"
+        ],
+        "sidecar": {
+          "raw_dates_preserved": [
+            "30.08.2026",
+            "05.09.2026"
+          ],
+          "task_status_D_E_separate_from_file_status_G": true,
+          "rows_preserved": 2
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-07B",
+      "title": "Single block with non-date/impossible date",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN не дата",
+            "в работе",
+            "29.02.2026",
+            "Выполнено",
+            "",
+            "",
+            "Согласовано"
+          ],
+          [
+            "SYN норм",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "DEC_OPEN_03_ROW_POLICY",
+        "recognizer_selected_block_non_null": true,
+        "decision_refs": [
+          "POLICY-03"
+        ],
+        "sidecar": {
+          "raw_dates_preserved": [
+            "в работе",
+            "29.02.2026"
+          ],
+          "task_status_D_E_separate_from_file_status_G": true,
+          "rows_preserved": 2
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-07C",
+      "title": "Named month with year selects an exact calendar month",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-03",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-03",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 2 месяц (март 2026)"
+          ],
+          [
+            "SYN задача",
+            "02.03.2026",
+            "10.03.2026",
+            "Выполнено"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "classified",
+        "counts": {
+          "completed": 1,
+          "waiting_client": 0,
+          "next_plan": 0
+        },
+        "period_bounds": {
+          "start": "2026-03-01",
+          "end": "2026-03-31"
+        },
+        "recognizer_selected_block_non_null": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-08A",
+      "title": "Sheets read error 403",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "error": {
+          "code": 403,
+          "message": "Forbidden"
+        }
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_SHEET_READ_ERROR",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-08B",
+      "title": "Empty response object",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {},
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_SHEET_EMPTY",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-08C",
+      "title": "Header-only (<2 rows)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_SHEET_EMPTY",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-08D",
+      "title": "Unknown task_format",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "unknown",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_FORMAT_UNSUPPORTED",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-08E",
+      "title": "Conflicting explicit column schemas",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": [],
+        "column_schema": "working_month_leading"
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "Технический блок:"
+          ],
+          [
+            "",
+            "Ежемесячный отчёт SYN",
+            "01.09.2026",
+            "30.09.2026",
+            "Выполнено"
+          ],
+          [
+            "",
+            "SYN задача выполнена",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено",
+            "",
+            "Согласовано"
+          ],
+          [
+            "",
+            "SYN задача ждёт клиента",
+            "03.09.2026",
+            "12.09.2026",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN перекрытие",
+            "04.09.2026",
+            "14.09.2026",
+            "Выполнено",
+            "",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN внутреннее ожидание",
+            "05.09.2026",
+            "15.09.2026",
+            "Ожидает отправки клиенту"
+          ],
+          [
+            "",
+            "SYN перенос",
+            "06.09.2026",
+            "20.09.2026",
+            "Переносится"
+          ],
+          [
+            "",
+            "SYN короткая строка"
+          ],
+          [
+            "Октябрь"
+          ],
+          [
+            "",
+            "SYN следующий месяц",
+            "01.10.2026",
+            "15.10.2026",
+            "В работе"
+          ]
+        ]
+      },
+      "options": {
+        "column_schema": "task_leading"
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "CONFLICTING_EXPLICIT_COLUMN_SCHEMAS"
+      }
+    },
+    {
+      "case_id": "N8N-TC-08F",
+      "title": "options.column_schema auto preserves ctx schema",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": [],
+        "column_schema": "working_month_leading"
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "Технический блок:"
+          ],
+          [
+            "",
+            "Ежемесячный отчёт SYN",
+            "01.09.2026",
+            "30.09.2026",
+            "Выполнено"
+          ],
+          [
+            "",
+            "SYN задача выполнена",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено",
+            "",
+            "Согласовано"
+          ],
+          [
+            "",
+            "SYN задача ждёт клиента",
+            "03.09.2026",
+            "12.09.2026",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN перекрытие",
+            "04.09.2026",
+            "14.09.2026",
+            "Выполнено",
+            "",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN внутреннее ожидание",
+            "05.09.2026",
+            "15.09.2026",
+            "Ожидает отправки клиенту"
+          ],
+          [
+            "",
+            "SYN перенос",
+            "06.09.2026",
+            "20.09.2026",
+            "Переносится"
+          ],
+          [
+            "",
+            "SYN короткая строка"
+          ],
+          [
+            "Октябрь"
+          ],
+          [
+            "",
+            "SYN следующий месяц",
+            "01.10.2026",
+            "15.10.2026",
+            "В работе"
+          ]
+        ]
+      },
+      "options": {
+        "column_schema": "auto"
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_compatible",
+        "effective_column_schema": "working_month_leading"
+      }
+    },
+    {
+      "case_id": "N8N-TC-08G",
+      "title": "Privacy canaries in task cells never reach public error fields",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Исполнитель",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "CANARY_PRIVATE_TASK_PROSE_901",
+            "01.09.2026",
+            "40.09.2026",
+            "Выполнено",
+            "https://docs.google.com/document/d/CANARY_SECRET_DOC_902/edit"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "DEC_OPEN_03_ROW_POLICY",
+        "privacy_canaries": [
+          "CANARY_PRIVATE_TASK_PROSE_901",
+          "https://docs.google.com/document/d/CANARY_SECRET_DOC_902/edit"
+        ],
+        "canary_locations": {
+          "A3": "task text",
+          "E3": "deliverable link"
+        },
+        "canary_occurrences_in_public_fields": 0,
+        "public_fields_checked": [
+          "message",
+          "error_code",
+          "stage",
+          "warnings",
+          "diagnostics"
+        ],
+        "sidecar_raw_ledger_may_contain_canaries": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-09A",
+      "title": "Selected unresolved tracker",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "plan",
+        "task_sheet_name": "П",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "П"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "План работ на 8 месяц (01.09.2026 - 30.09.2026)"
+          ],
+          [
+            "SYN",
+            "01.09.2026"
+          ]
+        ]
+      },
+      "parent_base": {
+        "tasks_source_provided": true,
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit"
+      },
+      "expected": {
+        "status": "error",
+        "error_code": "TASK_PERIOD_AMBIGUOUS",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "unresolved",
+        "reason_code_hint": "COLUMN_SCHEMA_UNKNOWN",
+        "analysis_context": null,
+        "node_path": [
+          "95",
+          "104",
+          "105",
+          "148"
+        ],
+        "parent148": {
+          "tasks.status": "error",
+          "degraded": true
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-09B",
+      "title": "Unselected tracker placeholder",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": null,
+      "parent_base": {
+        "tasks_source_provided": false,
+        "task_sheet_url": ""
+      },
+      "expected": {
+        "status": "empty",
+        "error_code": null,
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "path": "node180_placeholder",
+        "outcome_kind": "unselected_placeholder",
+        "node_path": [
+          "179",
+          "180",
+          "148"
+        ],
+        "parent148": {
+          "source_provided": false,
+          "availability.sources.tasks.selected": false,
+          "degraded": false,
+          "invented_tasks": 0
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-10A",
+      "title": "Carryover-only current block",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN перенос",
+            "06.09.2026",
+            "20.09.2026",
+            "Переносится"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "empty",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_compatible",
+        "metrics": {
+          "current_tasks_total": 1
+        },
+        "counts": {
+          "completed": 0,
+          "waiting_client": 0,
+          "next_plan": 0
+        },
+        "empty_is_not_source_empty": true
+      }
+    },
+    {
+      "case_id": "N8N-TC-10B",
+      "title": "Tree vs business counts (parent/meta/overlap)",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "Технический блок:"
+          ],
+          [
+            "",
+            "Ежемесячный отчёт SYN",
+            "01.09.2026",
+            "30.09.2026",
+            "Выполнено"
+          ],
+          [
+            "",
+            "SYN задача выполнена",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено",
+            "",
+            "Согласовано"
+          ],
+          [
+            "",
+            "SYN задача ждёт клиента",
+            "03.09.2026",
+            "12.09.2026",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN перекрытие",
+            "04.09.2026",
+            "14.09.2026",
+            "Выполнено",
+            "",
+            "Ожидает согласование"
+          ],
+          [
+            "",
+            "SYN внутреннее ожидание",
+            "05.09.2026",
+            "15.09.2026",
+            "Ожидает отправки клиенту"
+          ],
+          [
+            "",
+            "SYN перенос",
+            "06.09.2026",
+            "20.09.2026",
+            "Переносится"
+          ],
+          [
+            "",
+            "SYN короткая строка"
+          ],
+          [
+            "Октябрь"
+          ],
+          [
+            "",
+            "SYN следующий месяц",
+            "01.10.2026",
+            "15.10.2026",
+            "В работе"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_compatible",
+        "counts": {
+          "completed": 2,
+          "waiting_client": 2,
+          "next_plan": 1
+        },
+        "tree": {
+          "parent_rows_excluded_from_counts": true,
+          "meta_rows_excluded_from_counts": true,
+          "overlap_row_counted_in_both": "SYN перекрытие"
+        },
+        "parent148_required_fields": [
+          "current_tasks[].status",
+          "current_tasks[].file_status",
+          "current_tasks[].start_date",
+          "current_tasks[].end_date",
+          "next_tasks[].status"
+        ]
+      }
+    },
+    {
+      "case_id": "N8N-TC-11",
+      "title": "JSON/item/bundle boundary transport",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "requested_month": "2026-09",
+        "source_spreadsheet_title": "SYN Tracker",
+        "project_name": "SYN Project",
+        "task_format": "tracker",
+        "task_sheet_name": "Трекер",
+        "task_values_url": "https://sheets.invalid/SYN",
+        "available_sheets": [
+          "Трекер"
+        ],
+        "tasks_ready": true,
+        "status": "processing",
+        "stage": "tasks_format_detected",
+        "error_code": null,
+        "warnings": []
+      },
+      "node094_response": {
+        "range": "SYN!A1:K",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "Рабочий месяц",
+            "Задача",
+            "Дата начала",
+            "Дата окончания",
+            "Статус по задаче",
+            "Ссылка на документ",
+            "Статус файла",
+            "Дата согласования файла",
+            "Реализация (задачи связанные с реализацией)",
+            "Дата реализации",
+            "SYN K заголовок"
+          ],
+          [
+            "Сентябрь"
+          ],
+          [
+            "",
+            "SYN задача",
+            "02.09.2026",
+            "10.09.2026",
+            "Выполнено",
+            "",
+            "Ожидает согласование",
+            "",
+            "",
+            "",
+            "SYN K примечание"
+          ],
+          [
+            "",
+            "SYN короткая"
+          ]
+        ]
+      },
+      "expected": {
+        "status": "success",
+        "error_code": null,
+        "tasks_ready": true,
+        "privacy_canaries_absent_in_public_fields": true,
+        "outcome_kind": "legacy_compatible",
+        "transport": {
+          "path": [
+            "95",
+            "JSON",
+            "214",
+            "JSON",
+            "105",
+            "JSON",
+            "148"
+          ],
+          "sidecar_present_at": [
+            "95",
+            "214"
+          ],
+          "sidecar_stripped_at": [
+            "105"
+          ],
+          "analysis_context_preserved_into": "148",
+          "column_K_preserved_in_sidecar": true,
+          "public_facade_unchanged": true,
+          "generated_code_node_matches_pure_core": true
+        }
+      }
+    },
+    {
+      "case_id": "N8N-TC-12-metadata-error",
+      "title": "Synthetic node092 metadata access failure bypasses recognition",
+      "node092_context": {
+        "report_type": "tasks",
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYN_SHEET_ID/edit",
+        "month": "2026-09",
+        "requested_month": "2026-09",
+        "run_module_ai": false,
+        "source": "final_tasks_internal",
+        "spreadsheet_id": "SYN_SHEET_ID",
+        "tasks_ready": false,
+        "status": "error",
+        "stage": "tasks_detect_format",
+        "error_code": "TASK_SHEET_ACCESS_ERROR",
+        "message": "Не удалось прочитать структуру таблицы задач. Проверьте ссылку и доступ Google-аккаунта n8n.",
+        "report_url": null,
+        "warnings": []
+      },
+      "node094_response": null,
+      "expected": {
+        "path": "metadata_error",
+        "status": "error",
+        "error_code": "TASK_SHEET_ACCESS_ERROR",
+        "tasks_ready": false,
+        "privacy_canaries_absent_in_public_fields": true,
+        "analysis_context": null
+      }
+    }
+  ]
+}

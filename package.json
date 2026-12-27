@@ -1,0 +1,17 @@
+{
+  "name": "metricloom",
+  "version": "1.0.0",
+  "description": "Zero-dependency SEO reporting automation toolkit: multi-locale tracker recognizer, deterministic reporting period engine, n8n Code-node bundler, Apps Script VM sandbox, and OOXML export verifier.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "npm run test:node && npm run test:py",
+    "test:node": "TZ=UTC node --test tests/n8n/*.test.mjs tests/offline/*.test.mjs tests/tracker/*.test.mjs",
+    "test:py": "python3 -m unittest discover -s tests/output -v",
+    "bundle:build": "node tools/n8n/build-tasks-candidate.mjs --bundle-only",
+    "bundle:check": "node tools/n8n/build-tasks-candidate.mjs --check"
+  }
+}

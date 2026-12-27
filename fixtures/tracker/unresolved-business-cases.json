@@ -1,0 +1,694 @@
+{
+  "schema_version": "1.0.0",
+  "stage_id": "unresolved-policy-cases",
+  "fixture_pack_id": "metricloom-unresolved-policy-cases",
+  "created_on": "2026-11-12",
+  "authority_guardrail": "All cases in this file represent open business and reporting policy choices mapped to POLICY-01..POLICY-04 (see docs/DATA-CONTRACTS.md). Every case carries resolution_status = 'UNRESOLVED_PENDING_OWNER_DECISION' and approved_expected_output = null. Candidate outcomes illustrate competing contracts and are not assumed silently by default.",
+  "cases": [
+    {
+      "case_id": "UBC-01A",
+      "title": "Non-calendar GSC working-period comparison window derivation & short-month boundary handling",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "report_type": "traffic",
+        "gsc_property": "sc-domain:example-client.test",
+        "primary_example_window": {
+          "traffic_period_from": "2026-09-09",
+          "traffic_period_to": "2026-10-08",
+          "inclusive_days": 30
+        },
+        "short_month_boundary_window": {
+          "traffic_period_from": "2026-03-09",
+          "traffic_period_to": "2026-04-08",
+          "inclusive_days": 31
+        }
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-01A-CALENDAR-ANCHOR-SHIFT",
+          "rule_summary": "Shift start and end calendar month anchors backward by 1 month (clamping day-of-month to month length).",
+          "simulated_output": {
+            "primary_comparison": {
+              "from": "2026-08-09",
+              "to": "2026-09-08",
+              "inclusive_days": 31
+            },
+            "short_month_comparison": {
+              "from": "2026-02-09",
+              "to": "2026-03-08",
+              "inclusive_days": 28
+            },
+            "equal_day_count_preserved": false
+          }
+        },
+        {
+          "candidate_id": "CAND-01A-EQUAL-DAY-COUNT",
+          "rule_summary": "Compute the immediately preceding N-day interval matching the exact inclusive day count of the current window.",
+          "simulated_output": {
+            "primary_comparison": {
+              "from": "2026-08-10",
+              "to": "2026-09-08",
+              "inclusive_days": 30
+            },
+            "short_month_comparison": {
+              "from": "2026-02-06",
+              "to": "2026-03-08",
+              "inclusive_days": 31
+            },
+            "equal_day_count_preserved": true
+          }
+        },
+        {
+          "candidate_id": "CAND-01A-EXPLICIT-MANUAL-WINDOW",
+          "rule_summary": "Require explicit operator-supplied traffic_comparison_from and traffic_comparison_to without automatic inference.",
+          "simulated_output": {
+            "validation_when_comparison_omitted": "TRAFFIC_COMPARISON_PERIOD_REQUIRED",
+            "auto_derived": false
+          }
+        }
+      ],
+      "owner_question": "For a custom non-calendar GSC working interval such as 09.09.2026–08.10.2026 (and across 28/29-day February or incomplete ongoing periods), should the comparison window shift by calendar day-of-month (09.08–08.09), match exact day count (10.08–08.09), or always be entered explicitly?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-01"
+    },
+    {
+      "case_id": "UBC-01B",
+      "title": "Multi-period custom GSC trend slicing and cross-month implementation_month identity",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "report_type": "tasks",
+        "gsc_property": "sc-domain:example-client.test",
+        "traffic_period_from": "2026-09-09",
+        "traffic_period_to": "2026-10-08",
+        "requested_history_count": 3
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-01B-END-MONTH-LABEL-ANCHOR-SLICES",
+          "rule_summary": "Assign implementation_month from period end ('2026-10') and step history slices backward by day-of-month anchor.",
+          "simulated_output": {
+            "implementation_month": "2026-10",
+            "traffic_history_periods": [
+              {
+                "from": "2026-07-09",
+                "to": "2026-08-08",
+                "label": "09.07–08.08"
+              },
+              {
+                "from": "2026-08-09",
+                "to": "2026-09-08",
+                "label": "09.08–08.09"
+              },
+              {
+                "from": "2026-09-09",
+                "to": "2026-10-08",
+                "label": "09.09–08.10"
+              }
+            ]
+          }
+        },
+        {
+          "candidate_id": "CAND-01B-START-MONTH-LABEL-ANCHOR-SLICES",
+          "rule_summary": "Assign implementation_month from period start / majority days ('2026-09', 22 Sep days vs 8 Oct days) with monthly anchor slices.",
+          "simulated_output": {
+            "implementation_month": "2026-09",
+            "traffic_history_periods": [
+              {
+                "from": "2026-07-09",
+                "to": "2026-08-08",
+                "label": "09.07–08.08"
+              },
+              {
+                "from": "2026-08-09",
+                "to": "2026-09-08",
+                "label": "09.08–08.09"
+              },
+              {
+                "from": "2026-09-09",
+                "to": "2026-10-08",
+                "label": "09.09–08.10"
+              }
+            ]
+          }
+        },
+        {
+          "candidate_id": "CAND-01B-EXPLICIT-LABEL-AND-EQUAL-LENGTH-SLICES",
+          "rule_summary": "Require explicit operator implementation_month label and slice K contiguous 30-day windows.",
+          "simulated_output": {
+            "implementation_month": "EXPLICIT_INPUT_REQUIRED",
+            "traffic_history_periods": [
+              {
+                "from": "2026-07-11",
+                "to": "2026-08-09",
+                "label": "11.07–09.08"
+              },
+              {
+                "from": "2026-08-10",
+                "to": "2026-09-08",
+                "label": "10.08–08.09"
+              },
+              {
+                "from": "2026-09-09",
+                "to": "2026-10-08",
+                "label": "09.09–08.10"
+              }
+            ]
+          }
+        }
+      ],
+      "owner_question": "When a working period spans two calendar months (09.09.2026–08.10.2026), which YYYY-MM / Drive folder / History label identifies the report ('2026-09', '2026-10', or explicit working-month number), and how are K historical chart periods sliced?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-01"
+    },
+    {
+      "case_id": "UBC-02A",
+      "title": "Header priority order, yearless '(февраль)' resolution, and ordinal '1 месяц' start-date anchoring",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "plan_sheet_yearless_case": {
+          "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_SHEET_001/edit",
+          "source_sheet": "П",
+          "source_range": "A343:J351",
+          "banner_text": "План работ на 1 месяц (февраль)",
+          "adjacent_upper_banner": "План работ на 2 месяц (март 2026)",
+          "sample_task_dates": [
+            "2026-02-16",
+            "2026-02-27"
+          ],
+          "requested_month": "2026-02"
+        },
+        "tracker_ordinal_case_dated_diagnostic_derived": {
+          "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_TRACKER_SHEET_001/edit",
+          "source_sheet": "Трекер",
+          "banner_text": "1 месяц",
+          "sample_task_dates": [
+            "2026-09-15..2026-10-08"
+          ],
+          "requested_month": "2026-09"
+        }
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-02A-EXPLICIT-YEAR-REQUIRED-FAIL-CLOSED",
+          "rule_summary": "Match explicit '(DD.MM.YYYY - DD.MM.YYYY)' or '(месяц ГГГГ)' only; reject yearless '(февраль)' and unanchored '1 месяц' with TASK_PERIOD_AMBIGUOUS / TASK_PERIOD_NOT_FOUND.",
+          "simulated_output": {
+            "plan_a343_result": {
+              "error_code": "TASK_PERIOD_AMBIGUOUS",
+              "matched_block": null
+            },
+            "tracker_ordinal_result": {
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "matched_block": null
+            }
+          }
+        },
+        {
+          "candidate_id": "CAND-02A-PROFILE-COOPERATION-START-ANCHOR",
+          "rule_summary": "Store cooperation_start_month in project profile / sheet metadata so ordinal 'N месяц' maps deterministically to start_month + (N - 1).",
+          "simulated_output": {
+            "plan_a343_result": {
+              "matched_block": "П!A343:J357",
+              "anchor_source": "profile.cooperation_start_month=2026-02"
+            },
+            "tracker_ordinal_result": {
+              "matched_block": "Трекер!1 месяц",
+              "anchor_source": "profile.cooperation_start_month=2026-09"
+            }
+          }
+        },
+        {
+          "candidate_id": "CAND-02A-NEIGHBOR-YEAR-INFERENCE-FOR-NAMED-MONTH",
+          "rule_summary": "Infer year 2026 for yearless named month '(февраль)' when corroborated by neighbor banner 'март 2026' and 2026-02 row dates, while still rejecting unanchored ordinal '1 месяц'.",
+          "simulated_output": {
+            "plan_a343_result": {
+              "matched_block": "П!A343:J357",
+              "inferred_year": 2026
+            },
+            "tracker_ordinal_result": {
+              "error_code": "TASK_PERIOD_AMBIGUOUS",
+              "matched_block": null
+            }
+          }
+        }
+      ],
+      "owner_question": "What is the authoritative priority order across explicit date-range headers, named '(месяц ГГГГ)' headers, yearless '(февраль)' headers, and ordinal '1 месяц' headers—and where is a project's Month #1 start date stored when a sheet says only '1 месяц'?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-02"
+    },
+    {
+      "case_id": "UBC-02B",
+      "title": "Multi-block monthly aggregation across '(дополнительный)', regular, Local/SERM, unnumbered sub-blocks, and sibling budget tabs",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_SHEET_001/edit",
+        "month_10_banners": [
+          {
+            "range": "П!A3:J16",
+            "header": "План работ на 10 месяц (ноябрь 2026) (дополнительный)"
+          },
+          {
+            "range": "П!A17:J40",
+            "header": "План работ на 10 месяц (ноябрь 2026)"
+          },
+          {
+            "range": "П!A41:J43",
+            "header": "План SEO работ по Local: 10 месяц"
+          },
+          {
+            "range": "П!A44:J57",
+            "header": "План работ по SERM: 10 месяц"
+          }
+        ],
+        "month_7_with_unnumbered_trailing_local": [
+          {
+            "range": "П!A148:J185",
+            "header": "План работ на 7 месяц (август 2026)"
+          },
+          {
+            "range": "П!A186:J188",
+            "header": "План SEO работ по Local:",
+            "task_dates": [
+              "2026-08-03..2026-08-31"
+            ]
+          }
+        ],
+        "sibling_tabs_present": [
+          "план (A2='Март', H2='Март - доп. план')",
+          "план (раб) (A2='Март', H2='Март - доп. план')"
+        ]
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-02B-FLAT-MERGE-ALL-SUBBLOCKS",
+          "rule_summary": "Merge regular, '(дополнительный)', 'Local: N месяц', 'SERM: N месяц', and immediately trailing unnumbered 'Local:' blocks into a single monthly task list; ignore 'план' and 'план (раб)'.",
+          "simulated_output": {
+            "month_10_included_ranges": [
+              "П!A3:J16",
+              "П!A17:J40",
+              "П!A41:J43",
+              "П!A44:J57"
+            ],
+            "month_7_included_ranges": [
+              "П!A148:J185",
+              "П!A186:J188"
+            ],
+            "doc_grouping": "flat_merged_sections",
+            "sibling_budget_tabs_excluded": true
+          }
+        },
+        {
+          "candidate_id": "CAND-02B-PRESERVE-SUBSTREAM-SUBHEADINGS-REJECT-UNNUMBERED",
+          "rule_summary": "Include all explicitly numbered Month N blocks under separate Doc subheadings (Основной / Дополнительный / Local / SERM), but flag unnumbered 'План SEO работ по Local:' (П!A186) as ambiguous.",
+          "simulated_output": {
+            "month_10_included_ranges": [
+              "П!A3:J16",
+              "П!A17:J40",
+              "П!A41:J43",
+              "П!A44:J57"
+            ],
+            "month_7_included_ranges": [
+              "П!A148:J185"
+            ],
+            "month_7_warnings": [
+              "UNNUMBERED_SUBBLOCK_SKIPPED: П!A186:J188"
+            ],
+            "doc_grouping": "by_substream_banner",
+            "sibling_budget_tabs_excluded": true
+          }
+        },
+        {
+          "candidate_id": "CAND-02B-REGULAR-SEO-BLOCK-ONLY",
+          "rule_summary": "Select only the primary 'План работ на N месяц (...)' block unless SERM/Local/supplemental streams are enabled.",
+          "simulated_output": {
+            "month_10_included_ranges": [
+              "П!A17:J40"
+            ],
+            "month_7_included_ranges": [
+              "П!A148:J185"
+            ],
+            "doc_grouping": "primary_block_only",
+            "sibling_budget_tabs_excluded": true
+          }
+        }
+      ],
+      "owner_question": "When one reporting month in 'П' contains separate regular, '(дополнительный)', 'Local', and 'SERM' blocks (plus unnumbered trailing 'Local:' banners in Months 4–7), should all sub-blocks be merged, rendered as separate subsections, or selectively excluded—and are capacity tabs 'план' and 'план (раб)' confirmed permanently excluded?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-02"
+    },
+    {
+      "case_id": "UBC-03A",
+      "title": "Section-banner placement vs cross-month task dates, undated completed rows, non-date anomalies, and pre-banner orphan row",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "requested_month": "2026-11",
+        "enclosing_banner": {
+          "range": "П!A3:J3",
+          "text": "План работ на 10 месяц (ноябрь 2026) (дополнительный)"
+        },
+        "candidate_rows": [
+          {
+            "range": "П!A2:J2",
+            "placement": "pre_banner_orphan",
+            "B": null,
+            "C": null,
+            "D": null,
+            "task": "Orphan-PreBanner-Task-SYN-002"
+          },
+          {
+            "range": "П!A4:J4",
+            "placement": "inside_month_10",
+            "B": "2026-10-30",
+            "C": "2026-10-30",
+            "D": "Требует доработки",
+            "task": "Task-SYN-004"
+          },
+          {
+            "range": "П!A5:J5",
+            "placement": "inside_month_10",
+            "B": "2026-11-04",
+            "C": "2026-11-05",
+            "D": "Требует доработки",
+            "task": "Task-SYN-005"
+          },
+          {
+            "range": "П!A8:J8",
+            "placement": "inside_month_10",
+            "B": "NonDate-Note-SYN-B008",
+            "C": null,
+            "D": "В работе",
+            "task": "Task-SYN-008"
+          },
+          {
+            "range": "П!A195:J195",
+            "placement": "inside_month_6",
+            "B": null,
+            "C": null,
+            "D": "Выполнено",
+            "task": "Task-SYN-195"
+          }
+        ]
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-03A-BANNER-PLACEMENT-AUTHORITATIVE",
+          "rule_summary": "Enclosing section banner governs monthly membership; keep cross-month dated (П!A4), text-dated (П!A8), and undated (П!A195) rows inside their banner block (emitting a date-mismatch warning) and skip pre-banner orphan П!A2.",
+          "simulated_output": {
+            "month_10_included_tasks": [
+              "Task-SYN-004",
+              "Task-SYN-005",
+              "Task-SYN-008"
+            ],
+            "month_6_included_undated_completed": [
+              "Task-SYN-195"
+            ],
+            "orphan_row_a2_included": false,
+            "warnings": [
+              "CROSS_MONTH_TASK_DATE: П!A4 (2026-10-30 inside 2026-11)",
+              "NON_DATE_CELL: П!B8"
+            ]
+          }
+        },
+        {
+          "candidate_id": "CAND-03A-STRICT-ROW-DATE-FILTER",
+          "rule_summary": "Include only rows whose B/C dates overlap the requested period window; move П!A4 (2026-10-30) to October and exclude undated/non-date rows (П!A8, П!A195, П!A2).",
+          "simulated_output": {
+            "month_10_included_tasks": [
+              "Task-SYN-005"
+            ],
+            "reassigned_to_2026_10": [
+              "Task-SYN-004"
+            ],
+            "excluded_missing_or_invalid_dates": [
+              "Orphan-PreBanner-Task-SYN-002",
+              "Task-SYN-008",
+              "Task-SYN-195"
+            ]
+          }
+        },
+        {
+          "candidate_id": "CAND-03A-HYBRID-BANNER-FOR-UNDATED-DATE-OVERRIDE-FOR-DATED",
+          "rule_summary": "Keep undated/non-date rows in their enclosing banner block, but route explicitly dated cross-month rows by C (end date).",
+          "simulated_output": {
+            "month_10_included_tasks": [
+              "Task-SYN-005",
+              "Task-SYN-008"
+            ],
+            "month_6_included_undated_completed": [
+              "Task-SYN-195"
+            ],
+            "reassigned_to_2026_10": [
+              "Task-SYN-004"
+            ],
+            "orphan_row_a2_included": false
+          }
+        }
+      ],
+      "owner_question": "Does section-banner placement override out-of-month B:C task dates (such as 2026-10-30 inside Month 10 'ноябрь 2026'), and how must completed rows without dates (П!A195, A310:A311), non-date strings/integers in date cells (П!B8, B65, B67, C296), and orphan row П!A2:J2 be handled?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-03"
+    },
+    {
+      "case_id": "UBC-03B",
+      "title": "Mapping two status columns (D: Статус по задаче + G: Статус файла) into 3 Google Doc sections and sourcing next-period plans",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "observed_sample_rows_in_month_n": [
+          {
+            "task": "Task-SYN-233",
+            "D": "Выполнено",
+            "G": "Реализовано"
+          },
+          {
+            "task": "Task-SYN-019",
+            "D": "Выполнено",
+            "G": null
+          },
+          {
+            "task": "Task-SYN-011",
+            "D": "Выполнено",
+            "G": "Ожидает согласование"
+          },
+          {
+            "task": "Task-SYN-286",
+            "D": "Выполнено",
+            "G": "Ожидаем данных"
+          },
+          {
+            "task": "Task-SYN-208",
+            "D": "Выполнено",
+            "G": "Ожидаем реализации"
+          },
+          {
+            "task": "Task-SYN-008",
+            "D": "В работе",
+            "G": null
+          },
+          {
+            "task": "Task-SYN-004",
+            "D": "Требует доработки",
+            "G": "Требует доработки"
+          },
+          {
+            "task": "Task-SYN-061",
+            "D": "Переносится",
+            "G": null
+          },
+          {
+            "task": "Task-SYN-023",
+            "D": "Запланировано ",
+            "G": null
+          }
+        ],
+        "month_n_plus_1_block_tasks": [
+          "Task-SYN-NEXT-001",
+          "Task-SYN-NEXT-002"
+        ]
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-03B-COL-G-WAITING-OVERRIDES-AND-CARRYOVERS-AS-NEXT-PLAN",
+          "rule_summary": "Route G in {'Ожидает согласование', 'Ожидаем данных', 'Ожидаем реализации'} exclusively to 'Ожидаем от клиента', remaining 'Выполнено' to 'Выполнено', and Month N 'Переносится'/'Запланировано'/'В работе' to 'План на следующий период'.",
+          "simulated_output": {
+            "section_vypolneno": [
+              "Task-SYN-233",
+              "Task-SYN-019"
+            ],
+            "section_ozhidaem_ot_klienta": [
+              "Task-SYN-011",
+              "Task-SYN-286",
+              "Task-SYN-208"
+            ],
+            "section_plan_na_sleduyushchiy_period": [
+              "Task-SYN-008",
+              "Task-SYN-004",
+              "Task-SYN-061",
+              "Task-SYN-023"
+            ]
+          }
+        },
+        {
+          "candidate_id": "CAND-03B-ALL-COMPLETED-IN-DONE-PLUS-NEXT-MONTH-BANNER-PLAN",
+          "rule_summary": "List all D='Выполнено' in 'Выполнено', surface client-blocking G in {'Ожидает согласование', 'Ожидаем данных'} in 'Ожидаем от клиента', and populate 'План на следующий период' from the Month N+1 section block.",
+          "simulated_output": {
+            "section_vypolneno": [
+              "Task-SYN-233",
+              "Task-SYN-019",
+              "Task-SYN-011",
+              "Task-SYN-286",
+              "Task-SYN-208"
+            ],
+            "section_ozhidaem_ot_klienta": [
+              "Task-SYN-011",
+              "Task-SYN-286"
+            ],
+            "section_plan_na_sleduyushchiy_period": [
+              "Task-SYN-NEXT-001",
+              "Task-SYN-NEXT-002"
+            ]
+          }
+        },
+        {
+          "candidate_id": "CAND-03B-MERGED-CARRYOVERS-PLUS-NEXT-MONTH-BLOCK",
+          "rule_summary": "Keep 'Ожидаем реализации' separate from client approval/data waits, and build 'План на следующий период' by merging Month N 'Переносится' tasks with the Month N+1 block.",
+          "simulated_output": {
+            "section_vypolneno": [
+              "Task-SYN-233",
+              "Task-SYN-019",
+              "Task-SYN-208"
+            ],
+            "section_ozhidaem_ot_klienta": [
+              "Task-SYN-011",
+              "Task-SYN-286"
+            ],
+            "section_plan_na_sleduyushchiy_period": [
+              "Task-SYN-061",
+              "Task-SYN-023",
+              "Task-SYN-NEXT-001",
+              "Task-SYN-NEXT-002"
+            ]
+          }
+        }
+      ],
+      "owner_question": "Because column D never contains literal 'Ожидаем от клиента', which exact (D, G) combinations populate 'Выполнено', 'Ожидаем от клиента', and 'План на следующий период'—and does 'План на следующий период' come from Month N carryovers ('Переносится' / 'Запланировано'), the Month N+1 banner block, or both?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-03"
+    },
+    {
+      "case_id": "UBC-04A",
+      "title": "Parent composite status contract on sole-module vs partial child failure and acceptance governance",
+      "provenance_anchor": "docs/DATA-CONTRACTS.md",
+      "sanitized_input": {
+        "sole_tracker_composite_run": {
+          "report_type": "tasks",
+          "selected_sources": [
+            "tracker"
+          ],
+          "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_SHEET_001/edit",
+          "child_outcomes": {
+            "tasks": {
+              "status": "error",
+              "error_code": "TASK_PERIOD_NOT_FOUND"
+            }
+          }
+        },
+        "three_source_partial_failure_run": {
+          "report_type": "tasks",
+          "selected_sources": [
+            "topvisor",
+            "gsc",
+            "tracker"
+          ],
+          "gsc_property": "sc-domain:example-client.test",
+          "task_sheet_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_SHEET_001/edit",
+          "child_outcomes": {
+            "positions": {
+              "status": "success",
+              "result_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_POS_001/edit"
+            },
+            "traffic": {
+              "status": "success",
+              "result_url": "https://docs.google.com/spreadsheets/d/SYNTHETIC_GSC_001/edit"
+            },
+            "tasks": {
+              "status": "error",
+              "error_code": "TASK_PERIOD_NOT_FOUND"
+            }
+          }
+        }
+      },
+      "competing_outcomes": [
+        {
+          "candidate_id": "CAND-04A-SOLE-FAIL-ERROR-MULTI-SOURCE-WARNING-SUCCESS",
+          "rule_summary": "Return parent status='error' when 100% of requested modules fail (e.g. tracker-only), while preserving status='success' + explicit warnings[] + module_results when >=1 sibling module succeeds (no Code.gs enum change).",
+          "simulated_output": {
+            "sole_tracker_parent_response": {
+              "status": "error",
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "result_url": null
+            },
+            "three_source_parent_response": {
+              "status": "success",
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "result_url": "https://docs.google.com/document/d/SYNTHETIC_FINAL_DOC_001/edit",
+              "warnings": [
+                "Tasks module failed: TASK_PERIOD_NOT_FOUND"
+              ]
+            },
+            "requires_code_gs_enum_change": false
+          }
+        },
+        {
+          "candidate_id": "CAND-04A-ANY-REQUESTED-MODULE-FAILURE-IS-PARENT-ERROR",
+          "rule_summary": "Return parent status='error' whenever any user-requested module fails, relying on existing Code.gs L844-L892 controlled composite error handling to display surviving Positions/Traffic Sheet links.",
+          "simulated_output": {
+            "sole_tracker_parent_response": {
+              "status": "error",
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "result_url": null
+            },
+            "three_source_parent_response": {
+              "status": "error",
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "result_url": null,
+              "surviving_child_links_rendered": true
+            },
+            "requires_code_gs_enum_change": false
+          }
+        },
+        {
+          "candidate_id": "CAND-04A-NEW-PARTIAL-ENUM-CONTRACT",
+          "rule_summary": "Extend n8n, Code.gs normalizeN8nReportResponse_, История отчётов, and Sidebar.html with a first-class parent status='partial' for mixed-outcome composite runs.",
+          "simulated_output": {
+            "sole_tracker_parent_response": {
+              "status": "error",
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "result_url": null
+            },
+            "three_source_parent_response": {
+              "status": "partial",
+              "error_code": "TASK_PERIOD_NOT_FOUND",
+              "result_url": "https://docs.google.com/document/d/SYNTHETIC_FINAL_DOC_001/edit"
+            },
+            "requires_code_gs_enum_change": true
+          }
+        }
+      ],
+      "owner_question": "Should partial failure in a 2- or 3-source composite run return parent status='success' with warnings, parent status='error' with surviving child Sheet links, or a new status='partial' contract (while confirming sole-source Tasks failure is always status='error')—and which designated stakeholder owns final acceptance on which representative test project?",
+      "resolution_status": "UNRESOLVED_PENDING_OWNER_DECISION",
+      "approved_expected_output": null,
+      "policy_id": "POLICY-04"
+    }
+  ],
+  "covered_policy_ids": [
+    "POLICY-01",
+    "POLICY-02",
+    "POLICY-03",
+    "POLICY-04"
+  ]
+}

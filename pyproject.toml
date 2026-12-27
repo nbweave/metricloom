@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metricloom"
+version = "1.0.0"
+description = "Pure-stdlib OOXML (.xlsx / .docx) export verifier and offline verification utilities for SEO reporting pipelines."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+verify-report-exports = "tools.offline.verify_report_exports:main"
+
+[tool.setuptools.packages.find]
+include = ["tools*"]

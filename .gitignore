@@ -1,0 +1,23 @@
+# Node / OS
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local scratch & test artifacts
+.tmp/
+tmp/
+out/
+coverage/
+.env
+.env.*
+!.env.example

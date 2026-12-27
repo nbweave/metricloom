@@ -1,0 +1,635 @@
+{
+  "id": "SYNTHETIC_MINIMAL_WF_01",
+  "name": "SYNTHETIC minimal Tasks workflow (test fixture)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "synthetic_only": true,
+    "note": "Not derived from private workflow.json; node names only."
+  },
+  "nodes": [
+    {
+      "id": "syn-node-01",
+      "name": "Tasks | Разобрать вход",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-02",
+      "name": "Tasks | Вход валиден?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "syn-cond-02",
+              "leftValue": "={{ String($json.tasks_ready === true && $json.status !== 'error') }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "syn-node-03",
+      "name": "Tasks | Получить метаданные Sheets",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "https://example.invalid/synthetic",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SYN_CRED",
+          "name": "SYN"
+        }
+      }
+    },
+    {
+      "id": "syn-node-04",
+      "name": "Tasks | Определить формат",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-05",
+      "name": "Tasks | Формат готов?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "syn-cond-05",
+              "leftValue": "={{ String($json.tasks_ready === true && $json.status !== 'error') }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "syn-node-06",
+      "name": "Tasks | Прочитать данные",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "url": "https://example.invalid/synthetic",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SYN_CRED",
+          "name": "SYN"
+        }
+      }
+    },
+    {
+      "id": "syn-node-07",
+      "name": "Tasks | Нормализовать и сгруппировать",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-08",
+      "name": "Tasks | Запускать AI?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "syn-cond-08",
+              "leftValue": "={{ $json.run_module_ai === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "syn-node-09",
+      "name": "Tasks | Данные готовы?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "syn-cond-09",
+              "leftValue": "={{ String($json.tasks_ready === true && $json.status !== 'error') }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "syn-node-10",
+      "name": "Tasks | Внутренний контекст?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "syn-cond-10",
+              "leftValue": "={{ String($json.source||'').trim().toLowerCase() === 'final_tasks_internal' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "syn-node-11",
+      "name": "Tasks | Финализировать контекст",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-12",
+      "name": "Tasks | Финализировать ошибку",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-13",
+      "name": "Подготовить ответ пользователю 5",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-14",
+      "name": "All | Есть таблица Tasks?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "syn-cond-14",
+              "leftValue": "={{ String($('All | Подготовить запуск').first().json.task_sheet_url || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "syn-node-15",
+      "name": "All | Tasks не указаны",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-16",
+      "name": "All | Собрать report_context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-17",
+      "name": "Final Tasks | Positions не указаны",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-18",
+      "name": "Final Tasks | Traffic не указан",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3740,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "syn-node-19",
+      "name": "Unrelated | Node",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "syn-node-20",
+      "name": "Async | Финальный контекст",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4180,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    }
+  ],
+  "connections": {
+    "Tasks | Разобрать вход": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Вход валиден?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Вход валиден?": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Получить метаданные Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tasks | Финализировать ошибку",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Получить метаданные Sheets": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Определить формат",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Определить формат": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Формат готов?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Формат готов?": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Прочитать данные",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tasks | Финализировать ошибку",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Прочитать данные": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Нормализовать и сгруппировать",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Нормализовать и сгруппировать": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Запускать AI?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Запускать AI?": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Данные готовы?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Данные готовы?": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Внутренний контекст?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tasks | Финализировать ошибку",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Внутренний контекст?": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Финализировать контекст",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Подготовить ответ пользователю 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Финализировать контекст": {
+      "main": [
+        [
+          {
+            "node": "All | Собрать report_context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks | Финализировать ошибку": {
+      "main": [
+        [
+          {
+            "node": "All | Собрать report_context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All | Есть таблица Tasks?": {
+      "main": [
+        [
+          {
+            "node": "Tasks | Разобрать вход",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "All | Tasks не указаны",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All | Tasks не указаны": {
+      "main": [
+        [
+          {
+            "node": "All | Собрать report_context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All | Собрать report_context": {
+      "main": [
+        [
+          {
+            "node": "Final Tasks | Positions не указаны",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Tasks | Positions не указаны": {
+      "main": [
+        [
+          {
+            "node": "Final Tasks | Traffic не указан",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Tasks | Traffic не указан": {
+      "main": [
+        [
+          {
+            "node": "Async | Финальный контекст",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
